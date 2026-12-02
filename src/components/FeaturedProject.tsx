@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight, GitFork } from 'lucide-react'
+import { ArrowUpRight, GitFork, Maximize2 } from 'lucide-react'
 import type { Project } from '../data/portfolio'
 import { Reveal } from './Reveal'
 
@@ -96,7 +96,13 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
             <div className="relative isolate flex flex-col justify-center overflow-hidden bg-bg-elevated p-5 sm:p-7">
               <div className="preview-halo -z-10" aria-hidden="true" />
 
-              <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-[var(--shadow)]">
+              <a
+                href={current.src}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={`Open the ${current.label} screenshot full size in a new tab`}
+                className="group block overflow-hidden rounded-xl border border-line bg-surface shadow-[var(--shadow)] transition-colors hover:border-line-strong focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-elevated focus-visible:outline-none"
+              >
                 <div className="flex items-center gap-2 border-b border-line bg-surface-2 px-4 py-2.5">
                   <span className="flex gap-1.5" aria-hidden="true">
                     <span className="h-2 w-2 rounded-full bg-line-strong" />
@@ -106,25 +112,37 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
                   <span className="truncate font-mono text-[11px] text-muted">
                     127.0.0.1:8088 / {current.label}
                   </span>
-                  <span className="ml-auto hidden font-mono text-[10px] tracking-wider text-accent uppercase sm:inline">
-                    Preview
+                  <span className="ml-auto inline-flex items-center gap-1 font-mono text-[10px] tracking-wider text-accent uppercase">
+                    <Maximize2 size={11} aria-hidden="true" />
+                    <span className="hidden sm:inline">Open</span>
                   </span>
                 </div>
 
                 <div className="scanlines relative aspect-[144/100] w-full overflow-hidden bg-surface-2">
-                  <img
-                    key={current.src}
-                    src={current.src}
-                    alt={current.alt}
-                    width={1440}
-                    height={1000}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover object-top"
-                  />
+                  {previews.map((preview, index) => (
+                    <img
+                      key={preview.src}
+                      src={preview.src}
+                      srcSet={preview.srcSet}
+                      sizes="(min-width: 1024px) 641px, calc(100vw - 42px)"
+                      alt={preview.alt}
+                      width={1280}
+                      height={889}
+                      loading="eager"
+                      decoding="async"
+                      fetchPriority={index === 0 ? 'high' : 'low'}
+                      aria-hidden={index !== active}
+                      className={`absolute inset-0 h-full w-full object-cover object-top transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.015] ${
+                        index === active ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    />
+                  ))}
                   <span className="hud-corners absolute inset-0" aria-hidden="true" />
+                  <span className="pointer-events-none absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/55 px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-white uppercase opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <Maximize2 size={11} aria-hidden="true" /> View full size
+                  </span>
                 </div>
-              </div>
+              </a>
 
               <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Project screenshots">
                 {previews.map((preview, index) => (
@@ -133,7 +151,7 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
                     type="button"
                     onClick={() => setActive(index)}
                     aria-pressed={index === active}
-                    className={`rounded-md border px-2.5 py-1.5 font-mono text-[11px] transition-colors ${
+                    className={`inline-flex min-h-10 items-center rounded-md border px-3 py-2 font-mono text-[11px] transition-colors ${
                       index === active
                         ? 'border-accent bg-accent-soft text-accent'
                         : 'border-line bg-surface text-muted hover:border-line-strong hover:text-ink'
@@ -145,7 +163,7 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
               </div>
 
               <p className="mt-3 font-mono text-[11px] text-muted">
-                // screenshots from an isolated staging instance · synthetic data
+                // click the preview for full size · screenshots from an isolated staging instance
               </p>
             </div>
           ) : null}

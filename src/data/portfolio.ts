@@ -27,6 +27,8 @@ export interface SkillGroup {
 
 export interface ProjectPreview {
   src: string
+  /** Optional responsive variants, formatted for an `<img srcset>`. */
+  srcSet?: string
   alt: string
   label: string
 }
@@ -232,17 +234,23 @@ export const portfolio = {
         featured: true,
         preview: [
           {
-            src: '/images/projects/zahraoui-cover-home.jpg',
+            src: '/images/projects/zahraoui-cover-home.webp',
+            srcSet:
+              '/images/projects/zahraoui-cover-home-768.webp 768w, /images/projects/zahraoui-cover-home.webp 1280w',
             alt: 'Zahraoui Cover public home page on desktop',
             label: 'Public site',
           },
           {
-            src: '/images/projects/zahraoui-cover-catalogue.jpg',
+            src: '/images/projects/zahraoui-cover-catalogue.webp',
+            srcSet:
+              '/images/projects/zahraoui-cover-catalogue-768.webp 768w, /images/projects/zahraoui-cover-catalogue.webp 1280w',
             alt: 'Zahraoui Cover insurance catalogue with category filters',
             label: 'Catalogue',
           },
           {
-            src: '/images/projects/zahraoui-cover-dashboard.jpg',
+            src: '/images/projects/zahraoui-cover-dashboard.webp',
+            srcSet:
+              '/images/projects/zahraoui-cover-dashboard-768.webp 768w, /images/projects/zahraoui-cover-dashboard.webp 1280w',
             alt: 'Zahraoui Cover agency administration dashboard',
             label: 'Back office',
           },
