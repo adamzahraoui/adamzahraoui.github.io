@@ -11,13 +11,31 @@ export function Nav() {
   const { theme, toggle } = useTheme()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [progress, setProgress] = useState(0)
   const active = useActiveSection(sectionHashes)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    onScroll()
+    let frame = 0
+
+    const update = () => {
+      frame = 0
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      setScrolled(window.scrollY > 12)
+      setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0)
+    }
+
+    const onScroll = () => {
+      if (frame === 0) frame = window.requestAnimationFrame(update)
+    }
+
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
   }, [])
 
   useEffect(() => {
@@ -54,7 +72,8 @@ export function Nav() {
       </a>
 
       <nav aria-label="Primary" className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-5 sm:px-8">
-        <a href="#top" className="group flex items-baseline gap-2" onClick={() => setOpen(false)}>
+        <a href="#top" className="group flex items-center gap-2" onClick={() => setOpen(false)}>
+          <span className="status-dot h-1.5 w-1.5 rounded-full" aria-hidden="true" />
           <span className="font-mono text-sm font-medium tracking-[0.2em] text-ink">
             {portfolio.brand.monogram}
           </span>
@@ -156,6 +175,12 @@ export function Nav() {
           </li>
         </ul>
       </div>
+
+      <span
+        aria-hidden="true"
+        className="progress-line absolute inset-x-0 bottom-0 h-px origin-left transition-transform duration-150 ease-out"
+        style={{ transform: `scaleX(${progress})` }}
+      />
     </header>
   )
 }

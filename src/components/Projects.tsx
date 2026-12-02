@@ -1,10 +1,13 @@
 import { ArrowUpRight, GitFork, ExternalLink } from 'lucide-react'
 import { portfolio } from '../data/portfolio'
+import { FeaturedProject } from './FeaturedProject'
 import { Reveal } from './Reveal'
 import { Section } from './Section'
 
 export function Projects() {
   const { projects } = portfolio
+  const featured = projects.items.find((project) => project.featured)
+  const otherProjects = projects.items.filter((project) => !project.featured)
 
   return (
     <Section
@@ -14,8 +17,10 @@ export function Projects() {
       heading={projects.heading}
       intro={projects.intro}
     >
-      <div className="grid gap-6 md:grid-cols-2">
-        {projects.items.map((project, index) => (
+      {featured ? <FeaturedProject project={featured} /> : null}
+
+      <div className={`grid gap-6 md:grid-cols-2 ${featured ? 'mt-6' : ''}`}>
+        {otherProjects.map((project, index) => (
           <Reveal key={project.name} delay={(index % 2) * 80}>
             <article
               className={`group relative flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-all duration-300 sm:p-7 ${

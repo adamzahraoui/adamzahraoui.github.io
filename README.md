@@ -3,8 +3,9 @@
 A single-page portfolio built from the public GitHub profile of [adamzahraoui](https://github.com/adamzahraoui).
 All copy is curated in one typed file, and the site renders instantly from static assets — no GitHub API calls at runtime, no tokens in the frontend.
 
-Sections: hero, about, skills, featured projects, an interactive project
-terminal, education and contact.
+Sections: hero, tech ticker, about, skills, featured projects (with an
+interactive screenshot showcase), an interactive project terminal, education
+and contact.
 
 ## Stack
 
@@ -39,7 +40,9 @@ npm run refresh:github   # refresh the GitHub data snapshot
 | About copy and fact list | `about` |
 | Knowledge sharing copy and photos | `knowledgeSharing` (files in `public/images/`) |
 | Skill groups and badges | `skills.groups` |
+| Tech ticker label and items | `ticker` |
 | Featured projects (name, description, tech, links, kind, status/role) | `projects.items` |
+| Featured showcase (screenshots + HUD metrics) | `projects.items[].featured`, `.preview`, `.metrics`; images in `public/images/projects/` |
 | Short repo list under the grid | `projects.moreRepos` |
 | Terminal heading, welcome text, prompt, cd hint, quick buttons | `terminal` |
 | Education entry and stated goals | `education` |
@@ -51,6 +54,10 @@ Types are exported from the same file (`Project`, `SkillGroup`, `SocialLink`, `E
 `KnowledgeSharing`), so edits are type-checked. A project's card becomes clickable as soon as it
 has a real `repoUrl`; cards without one (for example an in-progress project whose repository is
 not public yet) stay visible but are not linked — never invent a URL.
+
+The first project with `featured: true` is rendered as a full-width showcase above the grid.
+Its optional `preview` array drives the screenshot switcher and `metrics` renders the small HUD
+figures next to the description. Screenshot files live in `public/images/projects/`.
 
 The one exception is the terminal's generated copy — `help` text, error messages
 and the exact command list live in

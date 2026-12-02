@@ -8,13 +8,31 @@ import {
   type TerminalLine,
 } from '../lib/terminal'
 
+const snapshotRepos = github.repos.map((repo) => ({
+  name: repo.name,
+  url: repo.htmlUrl,
+  description: repo.description,
+  language: repo.language,
+}))
+
+/** Featured projects that are newer than the GitHub snapshot still appear in `ls`/`cd`. */
+const projectRepos = portfolio.projects.items
+  .filter((project) => project.repoUrl)
+  .map((project) => ({
+    name: project.repoUrl?.split('/').filter(Boolean).pop() ?? project.name,
+    url: project.repoUrl as string,
+    description: project.tagline,
+    language:
+      project.tech.find((tech) => ['TypeScript', 'JavaScript', 'C', 'C++', 'Shell'].includes(tech)) ??
+      null,
+  }))
+  .filter(
+    (repo) =>
+      !snapshotRepos.some((snapshotRepo) => snapshotRepo.name.toLowerCase() === repo.name.toLowerCase()),
+  )
+
 const terminalContext: TerminalContext = {
-  repos: github.repos.map((repo) => ({
-    name: repo.name,
-    url: repo.htmlUrl,
-    description: repo.description,
-    language: repo.language,
-  })),
+  repos: [...snapshotRepos, ...projectRepos].sort((a, b) => a.name.localeCompare(b.name)),
   skills: portfolio.skills.groups,
   prompt: portfolio.terminal.prompt,
   pwd: portfolio.terminal.pwd,

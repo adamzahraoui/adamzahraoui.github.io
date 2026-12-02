@@ -25,11 +25,20 @@ export function Hero() {
               {hero.eyebrow}
             </p>
 
+            <p
+              className="hero-in mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1.5 font-mono text-[11px] tracking-wide text-muted"
+              style={{ '--reveal-delay': '100ms' } as CSSProperties}
+            >
+              <span className="status-dot h-1.5 w-1.5 rounded-full" aria-hidden="true" />
+              {hero.status}
+            </p>
+
             <h1
               className="hero-in mt-5 text-4xl font-semibold tracking-tight text-ink sm:text-5xl lg:text-6xl"
               style={{ '--reveal-delay': '140ms' } as CSSProperties}
             >
-              {hero.name}
+              <span className="holo-text">{hero.name}</span>
+              <span className="caret" aria-hidden="true" />
             </h1>
 
             <p
@@ -146,16 +155,18 @@ export function Hero() {
             style={{ '--reveal-delay': '260ms' } as CSSProperties}
           >
             <figure className="relative rounded-3xl border border-line bg-surface p-4 shadow-[var(--shadow)]">
-              <div className="overflow-hidden rounded-2xl border border-line bg-surface-2">
-                <img
-                  src={meta.avatarUrl}
-                  alt={brand.name}
-                  width={1254}
-                  height={1254}
-                  loading="eager"
-                  decoding="async"
-                  className="avatar-float aspect-square w-full object-cover object-[50%_33%]"
-                />
+              <div className="holo-frame rounded-2xl p-px">
+                <div className="overflow-hidden rounded-[15px] bg-surface-2">
+                  <img
+                    src={meta.avatarUrl}
+                    alt={brand.name}
+                    width={1254}
+                    height={1254}
+                    loading="eager"
+                    decoding="async"
+                    className="avatar-float aspect-square w-full object-cover object-[50%_33%]"
+                  />
+                </div>
               </div>
               <figcaption className="mt-4 flex items-center justify-between gap-3 px-1 pb-1">
                 <span className="font-mono text-xs text-muted">@{github.profile.login}</span>

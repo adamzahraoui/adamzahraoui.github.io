@@ -25,6 +25,12 @@ export interface SkillGroup {
   items: string[]
 }
 
+export interface ProjectPreview {
+  src: string
+  alt: string
+  label: string
+}
+
 export interface Project {
   name: string
   tagline: string
@@ -36,6 +42,12 @@ export interface Project {
   kind: 'Original project' | 'Pair project' | 'Team project' | 'Coursework'
   status?: string
   role?: string
+  /** Rendered as a full-width showcase above the project grid. */
+  featured?: boolean
+  /** Screenshots for the featured showcase. */
+  preview?: ProjectPreview[]
+  /** Small HUD-style figures shown in the featured showcase. */
+  metrics?: { label: string; value: string }[]
 }
 
 export interface EducationEntry {
@@ -93,6 +105,7 @@ export const portfolio = {
 
   hero: {
     eyebrow: '42 Network · 1337 School (UM6P) · Morocco',
+    status: 'Open to new projects',
     name: 'Adam Zahraoui',
     headline: 'Full Stack & DevOps Student at 1337 School (UM6P)',
     intro:
@@ -134,7 +147,7 @@ export const portfolio = {
     intro: [
       `I'm ${profile.name}, a Full Stack Development and DevOps student at 1337 School (UM6P), part of the 42 Network. I learn by building: every project is a way to find out how something really works underneath.`,
       'A lot of that started in C — a Unix shell, a raycasting engine, a multithreaded solution to the Dining Philosophers problem, a custom C library and a set of sorting and networking exercises. Those projects taught me how processes, memory, signals and concurrency behave in practice.',
-      'My current focus is full stack web development with React, Next.js and TypeScript, plus the DevOps side of shipping software: Linux, Bash, Docker, Docker Compose and NGINX. My goal is to take an application from source code all the way to a running, containerized service.',
+      'My current focus is full stack web development with React, Next.js and TypeScript, plus the DevOps side of shipping software: Linux, Bash, Docker, Docker Compose and NGINX. My goal is to take an application from source code all the way to a running, containerized service — from the public interface to the database, the API and the deployment pipeline.',
     ],
     asideTitle: 'Beyond the code',
     aside: ['Motorcycles and sport, outside of coursework.'],
@@ -163,8 +176,8 @@ export const portfolio = {
       },
       {
         title: 'Backend & data',
-        note: 'Node.js services with SQL and document databases.',
-        items: ['Node.js', 'MongoDB', 'MySQL'],
+        note: 'Node.js and Express services with SQL and document databases.',
+        items: ['Node.js', 'Express', 'PostgreSQL', 'Prisma', 'MongoDB', 'MySQL'],
       },
       {
         title: 'DevOps & Infrastructure',
@@ -179,11 +192,67 @@ export const portfolio = {
     ] satisfies SkillGroup[],
   },
 
+  ticker: {
+    label: 'STACK.SIGNAL',
+    items: [
+      'React 19',
+      'TypeScript',
+      'PostgreSQL',
+      'Prisma',
+      'Docker',
+      'NGINX',
+      'CI/CD',
+      'Playwright',
+      'Linux',
+      'C / C++',
+    ],
+  },
+
   projects: {
     heading: 'Featured projects',
     intro:
-      'Infrastructure, systems and algorithm work from the 42 curriculum and beyond. Every project links to its repository, where you can read the README and the source.',
+      'Full-stack platforms, infrastructure and systems work from the 42 curriculum and beyond. Every project links to its repository, where you can read the README and the source.',
     items: [
+      {
+        name: 'Zahraoui Cover',
+        tagline: 'Insurance brokerage platform — public site + agency back office',
+        description:
+          'A full-stack platform for an insurance brokerage in Morocco: a public catalogue with six insurance categories and a four-step quote request, plus a private agency console for clients, quotes, contracts, documents and internal tasks. Built end to end — React interface, Express API, background worker, PostgreSQL data and a Docker staging stack.',
+        details: [
+          'Public catalogue, insurance detail pages, guided quote requests with a tracking reference, contact and assistance forms.',
+          'Admin console with CRM and duplicate detection, quote revisions and PDFs, contracts, renewals, reminders, imports/exports, roles and an audit log.',
+          'Security by design: Argon2id passwords, opaque server-side sessions, CSRF protection, rate limits and private documents served through authorized routes.',
+          'Dockerized staging with NGINX at the edge, separate API/worker/database networks, plus unit, integration and Playwright accessibility checks.',
+        ],
+        tech: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Express', 'PostgreSQL', 'Prisma', 'Docker', 'Playwright'],
+        repoUrl: 'https://github.com/adamzahraoui/zahraoui-cover',
+        kind: 'Original project',
+        status: 'Staging ready',
+        role: 'Sole Developer',
+        featured: true,
+        preview: [
+          {
+            src: '/images/projects/zahraoui-cover-home.jpg',
+            alt: 'Zahraoui Cover public home page on desktop',
+            label: 'Public site',
+          },
+          {
+            src: '/images/projects/zahraoui-cover-catalogue.jpg',
+            alt: 'Zahraoui Cover insurance catalogue with category filters',
+            label: 'Catalogue',
+          },
+          {
+            src: '/images/projects/zahraoui-cover-dashboard.jpg',
+            alt: 'Zahraoui Cover agency administration dashboard',
+            label: 'Back office',
+          },
+        ],
+        metrics: [
+          { label: 'Unit tests', value: '12' },
+          { label: 'Integration tests', value: '72' },
+          { label: 'Browser checks', value: '44 routes' },
+        ],
+      },
       {
         name: 'TalentFit (ft_transcendence)',
         tagline: 'Interview preparation & company coding labs platform',
@@ -362,7 +431,7 @@ export const portfolio = {
       'Type help to get started.',
     ],
     cdHint: 'cd <project> opens that project on GitHub in this tab.',
-    quickCommands: ['help', 'ls', 'ls -l', 'skills', 'cd Inception'],
+    quickCommands: ['help', 'ls', 'ls -l', 'skills', 'cd Inception', 'cd zahraoui-cover'],
     inputLabel: 'Terminal command input',
     outputLabel: 'Terminal output',
   },
