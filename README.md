@@ -57,7 +57,9 @@ not public yet) stay visible but are not linked — never invent a URL.
 
 The first project with `featured: true` is rendered as a full-width showcase above the grid.
 Its optional `preview` array drives the screenshot switcher and `metrics` renders the small HUD
-figures next to the description. Screenshot files live in `public/images/projects/`.
+figures next to the description. Screenshots live in `public/images/projects/` as responsive
+WebP (`-768.webp` plus the full size). The original JPGs stay in the same folder so visitors with
+a cached older page still see the images after a deploy.
 
 The one exception is the terminal's generated copy — `help` text, error messages
 and the exact command list live in
