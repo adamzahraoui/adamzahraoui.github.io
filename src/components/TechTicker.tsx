@@ -8,7 +8,11 @@ export function TechTicker() {
   const { ticker } = portfolio
 
   return (
-    <div className="ticker border-y border-line bg-surface/60" aria-label={`Tech stack: ${ticker.items.join(', ')}`}>
+    <div
+      role="group"
+      className="ticker border-y border-line bg-surface/60"
+      aria-label={`Tech stack: ${ticker.items.join(', ')}`}
+    >
       <div className="ticker-track py-3">
         {[0, 1].map((copy) => (
           <ul
