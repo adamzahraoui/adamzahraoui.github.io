@@ -8,6 +8,9 @@ import {
   type TerminalLine,
 } from '../lib/terminal'
 
+/** Languages shown for featured projects that are newer than the GitHub snapshot. */
+const SOURCE_LANGUAGES = new Set(['TypeScript', 'JavaScript', 'C', 'C++', 'Shell'])
+
 const snapshotRepos = github.repos.map((repo) => ({
   name: repo.name,
   url: repo.htmlUrl,
@@ -22,9 +25,7 @@ const projectRepos = portfolio.projects.items
     name: project.repoUrl?.split('/').filter(Boolean).pop() ?? project.name,
     url: project.repoUrl as string,
     description: project.tagline,
-    language:
-      project.tech.find((tech) => ['TypeScript', 'JavaScript', 'C', 'C++', 'Shell'].includes(tech)) ??
-      null,
+    language: project.tech.find((tech) => SOURCE_LANGUAGES.has(tech)) ?? null,
   }))
   .filter(
     (repo) =>
