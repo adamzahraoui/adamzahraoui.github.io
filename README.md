@@ -7,6 +7,17 @@ Sections: hero, tech ticker, about, skills, featured projects (with an
 interactive screenshot showcase), an interactive project terminal, education
 and contact.
 
+## Requirements
+
+- Node.js 22 or newer (declared in `engines` in `package.json`).
+- npm, with the committed lockfile (`npm ci` in CI).
+
+The build is fully static: `npm run build` type-checks the project and writes
+`dist/`. Pushes to `main` deploy that folder to GitHub Pages through
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), while
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs lint and type checks
+on pull requests.
+
 ## Stack
 
 - React 19 + TypeScript + Vite
