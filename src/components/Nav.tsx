@@ -115,7 +115,11 @@ export function Nav() {
             title={nextLabel}
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink"
           >
-            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+            {theme === 'dark' ? (
+              <Sun size={16} aria-hidden="true" />
+            ) : (
+              <Moon size={16} aria-hidden="true" />
+            )}
           </button>
 
           <a
@@ -124,7 +128,7 @@ export function Nav() {
             rel="noreferrer noopener"
             className="hidden h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm text-muted transition-colors hover:border-line-strong hover:text-ink sm:inline-flex"
           >
-            <GithubIcon size={16} />
+            <GithubIcon size={16} aria-hidden="true" />
             <span className="hidden lg:inline">GitHub</span>
           </a>
 
@@ -136,7 +140,7 @@ export function Nav() {
             aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
             onClick={() => setOpen((value) => !value)}
           >
-            {open ? <X size={18} /> : <Menu size={18} />}
+            {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
         </div>
       </nav>
@@ -169,7 +173,7 @@ export function Nav() {
               className="inline-flex items-center gap-2 text-sm text-accent"
               onClick={() => setOpen(false)}
             >
-              <GithubIcon size={16} />
+              <GithubIcon size={16} aria-hidden="true" />
               View GitHub profile
             </a>
           </li>
