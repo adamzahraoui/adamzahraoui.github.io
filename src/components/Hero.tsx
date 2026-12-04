@@ -1,8 +1,8 @@
-import type { CSSProperties } from 'react'
 import { ArrowDown, Download, ExternalLink, FileText } from 'lucide-react'
 import { GithubIcon } from './BrandIcons'
 import { github, portfolio } from '../data/portfolio'
 import { trackCvDownload } from '../lib/analytics'
+import { revealDelay } from '../lib/motion'
 
 export function Hero() {
   const { hero, meta, brand } = portfolio
@@ -20,14 +20,14 @@ export function Hero() {
           <div>
             <p
               className="hero-in font-mono text-xs tracking-[0.2em] text-accent uppercase"
-              style={{ '--reveal-delay': '60ms' } as CSSProperties}
+              style={revealDelay(60)}
             >
               {hero.eyebrow}
             </p>
 
             <p
               className="hero-in mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1.5 font-mono text-[11px] tracking-wide text-muted"
-              style={{ '--reveal-delay': '100ms' } as CSSProperties}
+              style={revealDelay(100)}
             >
               <span className="status-dot h-1.5 w-1.5 rounded-full" aria-hidden="true" />
               {hero.status}
@@ -35,7 +35,7 @@ export function Hero() {
 
             <h1
               className="hero-in mt-5 text-4xl font-semibold tracking-tight text-ink sm:text-5xl lg:text-6xl"
-              style={{ '--reveal-delay': '140ms' } as CSSProperties}
+              style={revealDelay(140)}
             >
               <span className="holo-text">{hero.name}</span>
               <span className="caret" aria-hidden="true" />
@@ -43,21 +43,21 @@ export function Hero() {
 
             <p
               className="hero-in mt-5 max-w-2xl text-balance-tight text-lg leading-relaxed font-medium text-ink sm:text-xl"
-              style={{ '--reveal-delay': '220ms' } as CSSProperties}
+              style={revealDelay(220)}
             >
               {hero.headline}
             </p>
 
             <p
               className="hero-in mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg"
-              style={{ '--reveal-delay': '300ms' } as CSSProperties}
+              style={revealDelay(300)}
             >
               {hero.intro}
             </p>
 
             <ul
               className="hero-in mt-7 flex flex-wrap gap-2"
-              style={{ '--reveal-delay': '380ms' } as CSSProperties}
+              style={revealDelay(380)}
             >
               {hero.chips.map((chip) => (
                 <li
@@ -71,7 +71,7 @@ export function Hero() {
 
             <div
               className="hero-in mt-9 flex flex-wrap items-center gap-3"
-              style={{ '--reveal-delay': '460ms' } as CSSProperties}
+              style={revealDelay(460)}
             >
               <a
                 href={hero.primaryAction.href}
@@ -94,7 +94,7 @@ export function Hero() {
 
             <div
               className="hero-in mt-8 w-full max-w-xl rounded-2xl border border-line bg-surface p-4 sm:p-5"
-              style={{ '--reveal-delay': '540ms' } as CSSProperties}
+              style={revealDelay(540)}
               role="group"
               aria-label={hero.cv.label}
             >
@@ -152,7 +152,7 @@ export function Hero() {
 
           <div
             className="hero-in mx-auto w-full max-w-[19rem] lg:mx-0 lg:justify-self-end"
-            style={{ '--reveal-delay': '260ms' } as CSSProperties}
+            style={revealDelay(260)}
           >
             <figure className="relative rounded-3xl border border-line bg-surface p-4 shadow-[var(--shadow)]">
               <div className="holo-frame rounded-2xl p-px">
