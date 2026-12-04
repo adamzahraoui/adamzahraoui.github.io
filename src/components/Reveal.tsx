@@ -14,7 +14,10 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
     const el = ref.current
     if (!el) return
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      typeof IntersectionObserver === 'undefined'
+    ) {
       el.dataset.visible = 'true'
       return
     }
