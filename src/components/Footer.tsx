@@ -23,6 +23,12 @@ export function Footer() {
               {link.label}
             </a>
           ))}
+          <a
+            href="#top"
+            className="text-sm text-muted transition-colors hover:text-accent"
+          >
+            Back to top ↑
+          </a>
         </nav>
 
         <p className="max-w-sm text-xs leading-relaxed text-muted">
