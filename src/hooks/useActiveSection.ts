@@ -9,7 +9,7 @@ export function useActiveSection(hashes: string[]) {
       .map((hash) => document.getElementById(hash.slice(1)))
       .filter((el): el is HTMLElement => el !== null)
 
-    if (elements.length === 0) return
+    if (elements.length === 0 || typeof IntersectionObserver === 'undefined') return
 
     const observer = new IntersectionObserver(
       (entries) => {
