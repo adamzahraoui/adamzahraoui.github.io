@@ -174,6 +174,22 @@ measurement ID `G-LNS9G8HY0N`) via `src/lib/analytics.ts`, initialised once from
    `googletagmanager.com/gtag/js` script and `google-analytics.com` beacon are
    only requested on the real domain, never on `localhost`.
 
+## Search, sharing and static assets
+
+A few static files in `public/` sit alongside the React bundle:
+
+| File | Purpose |
+| --- | --- |
+| `robots.txt` | Allows crawling and points at the sitemap. |
+| `sitemap.xml` | Canonical URL for `https://adamzahraoui.me/`. |
+| `manifest.webmanifest` | Name, colours and icon for browser/install metadata. |
+| `404.html` | Branded fallback that GitHub Pages serves for unknown paths. |
+
+`index.html` carries the canonical, Open Graph and Twitter tags, `robots` and
+`strict-origin-when-cross-origin` referrer metadata, and a JSON-LD `Person`
+block. Keep the absolute URLs in `index.html`, `robots.txt` and `sitemap.xml`
+in sync if the custom domain ever changes.
+
 ## The project terminal
 
 `src/components/Terminal.tsx` renders the “Explore my projects” section
