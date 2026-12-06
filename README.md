@@ -7,6 +7,21 @@ Sections: hero, tech ticker, about, skills, featured projects (with an
 interactive screenshot showcase), an interactive project terminal, education
 and contact.
 
+## Contents
+
+- [Requirements](#requirements)
+- [Stack](#stack)
+- [Commands](#commands)
+- [Editing the content](#editing-the-content)
+- [Refreshing the GitHub data](#refreshing-the-github-data)
+- [The bilingual CV](#the-bilingual-cv)
+- [Google Analytics 4](#google-analytics-4)
+- [Search, sharing and static assets](#search-sharing-and-static-assets)
+- [The project terminal](#the-project-terminal)
+- [Accessibility and behaviour notes](#accessibility-and-behaviour-notes)
+- [Content provenance](#content-provenance)
+- [Troubleshooting](#troubleshooting)
+
 ## Requirements
 
 - Node.js 22 or newer (declared in `engines` in `package.json`).
