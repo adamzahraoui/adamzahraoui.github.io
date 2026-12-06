@@ -199,8 +199,11 @@ export function execute(rawInput: string, ctx: TerminalContext): CommandResult {
       return { lines: helpLines() }
 
     case 'ls': {
-      const long = args.some((arg) => arg === '-l' || arg === '--long')
-      const unknown = args.find((arg) => !['-l', '--long'].includes(arg))
+      const isShortFlag = (arg: string) => /^-[la]+$/.test(arg)
+      const long = args.some(
+        (arg) => arg === '--long' || (isShortFlag(arg) && arg.includes('l')),
+      )
+      const unknown = args.find((arg) => arg !== '--long' && !isShortFlag(arg))
       if (unknown) {
         return { lines: [text(`ls: unknown option "${unknown}". Try ls or ls -l.`)] }
       }
