@@ -1,15 +1,9 @@
 import type { ReactNode } from 'react'
 import { ArrowUpRight, Mail } from 'lucide-react'
-import { GithubIcon, LinkedinIcon } from './BrandIcons'
+import { GithubIcon, LinkedinIcon, type IconProps } from './BrandIcons'
 import { portfolio } from '../data/portfolio'
 import { Reveal } from './Reveal'
 import { Section } from './Section'
-
-interface IconProps {
-  size?: number
-  className?: string
-  'aria-hidden'?: boolean | 'true' | 'false'
-}
 
 function MailIcon({ size = 18, className, 'aria-hidden': hidden = 'true' }: IconProps): ReactNode {
   return <Mail size={size} className={className} aria-hidden={hidden} />

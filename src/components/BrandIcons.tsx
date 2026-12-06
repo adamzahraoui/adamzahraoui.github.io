@@ -1,4 +1,5 @@
-interface IconProps {
+/** Shared prop shape for the small inline brand/contact icons. */
+export interface IconProps {
   size?: number
   className?: string
   'aria-hidden'?: boolean | 'true' | 'false'
