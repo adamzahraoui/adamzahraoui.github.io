@@ -429,3 +429,52 @@ body {
   filter: blur(35px);
   animation: aurora-drift 20s ease-in-out infinite alternate;
 }
+
+/* ------------------------------------------------------------------
+   Print: drop the navigation and decorative layers, keep the content.
+------------------------------------------------------------------- */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  header,
+  .ticker,
+  #terminal,
+  .ambient-orb,
+  .ambient-grid,
+  .ambient-noise,
+  .grid-bg,
+  .preview-halo {
+    display: none !important;
+  }
+
+  .reveal,
+  .hero-in,
+  .avatar-float {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .holo-text {
+    background: none !important;
+    color: #000 !important;
+    -webkit-text-fill-color: #000 !important;
+  }
+
+  .holo-frame {
+    background: none !important;
+  }
+
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  article,
+  figure {
+    break-inside: avoid;
+  }
+}
