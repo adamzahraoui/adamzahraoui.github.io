@@ -41,6 +41,20 @@ on pull requests.
 - Inter (body) and JetBrains Mono (technical labels), self-hosted via Fontsource
 - Oxlint for linting, `tsc -b` for type checking
 
+## Project structure
+
+```text
+src/
+  components/   React sections and UI pieces
+  data/         portfolio.ts (visitor-facing copy) + github-snapshot.json
+  hooks/        theme and active-section hooks
+  lib/          terminal logic, analytics and the motion helper
+  index.css     Tailwind entry point and design tokens
+public/         CVs, images, icons and static SEO files
+scripts/        build-time checks and the GitHub snapshot refresh
+.github/        Pages deployment and pull-request CI workflows
+```
+
 ## Commands
 
 ```bash
