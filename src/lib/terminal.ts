@@ -16,6 +16,7 @@ export interface RepoRef {
 export interface TerminalContext {
   repos: RepoRef[]
   skills: SkillGroup[]
+  contact: { label: string; href: string }[]
   prompt: string
   welcome: string[]
   user: { name: string; role: string }
@@ -37,7 +38,17 @@ export interface CommandResult {
 
 export type Completion = { value: string } | { suggestions: string[] }
 
-export const COMMANDS = ['help', '?', 'ls', 'cd', 'pwd', 'whoami', 'skills', 'clear'] as const
+export const COMMANDS = [
+  'help',
+  '?',
+  'ls',
+  'cd',
+  'pwd',
+  'whoami',
+  'skills',
+  'contact',
+  'clear',
+] as const
 
 export const NOT_FOUND_MESSAGE = 'Command not found. Type help for available commands.'
 
@@ -108,6 +119,7 @@ function helpLines(): TerminalLine[] {
     text('  pwd             print the working directory'),
     text('  whoami          print my name and role'),
     text('  skills          list my skill groups'),
+    text('  contact         show how to reach me'),
     text('  clear           clear the terminal'),
     blank(),
     text('Examples'),
@@ -119,6 +131,11 @@ function helpLines(): TerminalLine[] {
 function lsLines(repos: RepoRef[], long: boolean): TerminalLine[] {
   if (repos.length === 0) return [text('No repositories found.')]
   return repos.map((repo) => ({ kind: 'repo', repo, showLanguage: long }) as TerminalLine)
+}
+
+function contactLines(links: TerminalContext['contact']): TerminalLine[] {
+  if (links.length === 0) return [text('No contact links configured.')]
+  return links.map((link) => text(`${link.label}: ${link.href}`))
 }
 
 function skillsLines(skills: SkillGroup[]): TerminalLine[] {
@@ -221,6 +238,9 @@ export function execute(rawInput: string, ctx: TerminalContext): CommandResult {
 
     case 'skills':
       return { lines: skillsLines(ctx.skills) }
+
+    case 'contact':
+      return { lines: contactLines(ctx.contact) }
 
     case 'clear':
       return { lines: [], clear: true }
