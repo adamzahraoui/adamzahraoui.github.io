@@ -37,7 +37,7 @@ export interface CommandResult {
 
 export type Completion = { value: string } | { suggestions: string[] }
 
-export const COMMANDS = ['help', 'ls', 'cd', 'pwd', 'whoami', 'skills', 'clear'] as const
+export const COMMANDS = ['help', '?', 'ls', 'cd', 'pwd', 'whoami', 'skills', 'clear'] as const
 
 export const NOT_FOUND_MESSAGE = 'Command not found. Type help for available commands.'
 
@@ -101,7 +101,7 @@ export function matchRepos(query: string, repos: RepoRef[]) {
 function helpLines(): TerminalLine[] {
   return [
     text('Available commands'),
-    text('  help            show this message and examples'),
+    text('  help, ?         show this message and examples'),
     text('  ls              list every public repository'),
     text('  ls -l           list repositories with language and description'),
     text('  cd <project>    open a project on GitHub'),
@@ -195,6 +195,7 @@ export function execute(rawInput: string, ctx: TerminalContext): CommandResult {
 
   switch (name) {
     case 'help':
+    case '?':
       return { lines: helpLines() }
 
     case 'ls': {
