@@ -231,8 +231,9 @@ in sync if the custom domain ever changes.
   same `skills.groups` used by the rest of the page, so `ls`, `ls -l`, `cd` and
   `skills` can never drift from the visible content.
 - **Safety:** it is a simulator. There is no `eval`, no shell, no filesystem —
-  only a fixed command list (`help`, `ls`, `ls -l`, `cd`, `pwd`, `whoami`,
-  `skills`, `clear`) matched against stored repository names and URLs.
+  only a fixed command list (`help` / `?`, `ls` including `-l` and `-la`,
+  `cd`, `pwd`, `whoami`, `skills`, `contact`, `clear`) matched against stored
+  repository names, skill groups and contact links.
   Shell metacharacters are rejected, and `cd` only ever navigates to a URL that
   exists in the snapshot.
 - **Interaction:** Enter runs, Arrow Up / Arrow Down walk history, Tab completes
