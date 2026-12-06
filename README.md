@@ -279,3 +279,19 @@ were invented. There is no employment/experience section because no such
 information exists in those sources. Repository languages are reported as
 project evidence, not as skill claims. Projects are marked “Coursework” or
 “Pair project” to distinguish them from independent work.
+
+## Troubleshooting
+
+- **`npm ci` fails on an older Node.** The project targets Node 22 or newer;
+  check `node --version` and upgrade before installing.
+- **The build stops in `check-cv`.** A CV path declared in
+  `src/data/portfolio.ts` is missing or is not a real PDF. Add the file under
+  `public/cv/` or set `pdf: null` for that language.
+- **The build stops in `check-assets`.** An image or document path in
+  `src/data/portfolio.ts` or `index.html` does not exist under `public/`. Fix
+  the path or add the file.
+- **The GitHub data looks stale.** Run `npm run refresh:github` (public API, no
+  token) and commit the refreshed `src/data/github-snapshot.json`.
+- **GitHub Pages shows a 404 after deploying.** Confirm the
+  `Deploy to GitHub Pages` workflow succeeded and that `public/CNAME` still
+  contains the custom domain.
