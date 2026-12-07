@@ -47,6 +47,7 @@ export const COMMANDS = [
   'whoami',
   'skills',
   'contact',
+  'echo',
   'clear',
 ] as const
 
@@ -120,6 +121,7 @@ function helpLines(): TerminalLine[] {
     text('  whoami          print my name and role'),
     text('  skills          list my skill groups'),
     text('  contact         show how to reach me'),
+    text('  echo <text>     print the given text'),
     text('  clear           clear the terminal'),
     blank(),
     text('Examples'),
@@ -241,6 +243,9 @@ export function execute(rawInput: string, ctx: TerminalContext): CommandResult {
 
     case 'contact':
       return { lines: contactLines(ctx.contact) }
+
+    case 'echo':
+      return { lines: [text(args.join(' '))] }
 
     case 'clear':
       return { lines: [], clear: true }
