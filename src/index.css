@@ -430,6 +430,26 @@ body {
   animation: aurora-drift 20s ease-in-out infinite alternate;
 }
 
+/* Theme-matched scrollbars (page + terminal output), standard properties. */
+html {
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 /* ------------------------------------------------------------------
    Print: drop the navigation and decorative layers, keep the content.
 ------------------------------------------------------------------- */
