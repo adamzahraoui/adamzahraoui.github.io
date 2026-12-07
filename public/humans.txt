@@ -1,0 +1,13 @@
+/* TEAM */
+Name: Adam Zahraoui
+Role: Full Stack & DevOps Student
+Location: Morocco
+Contact: adamzahraoui1337@gmail.com
+GitHub: https://github.com/adamzahraoui
+LinkedIn: https://www.linkedin.com/in/adam-zahraoui-a9bb8a32a/
+
+/* SITE */
+Site: https://adamzahraoui.me/
+Stack: React, TypeScript, Vite, Tailwind CSS
+Source: https://github.com/adamzahraoui/adamzahraoui.github.io
+Standards: Semantic HTML, accessible navigation, keyboard support, reduced-motion support
