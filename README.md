@@ -234,10 +234,10 @@ in sync if the custom domain ever changes.
   `skills` can never drift from the visible content.
 - **Safety:** it is a simulator. There is no `eval`, no shell, no filesystem —
   only a fixed command list (`help` / `?`, `ls` including `-l` and `-la`,
-  `cd`, `pwd`, `whoami`, `skills`, `contact`, `clear`) matched against stored
-  repository names, skill groups and contact links.
-  Shell metacharacters are rejected, and `cd` only ever navigates to a URL that
-  exists in the snapshot.
+  `cd` / `open`, `pwd`, `whoami`, `skills`, `contact`, `echo`, `clear`)
+  matched against stored repository names, skill groups and contact links.
+  Shell metacharacters are rejected, and `cd` (or its alias `open`) only ever
+  navigates to a URL that exists in the snapshot.
 - **Interaction:** Enter runs, Arrow Up / Arrow Down walk history, Tab completes
   commands and project names (and releases focus when nothing matches),
   Ctrl+L clears while the input is focused. Quick-command buttons cover the
