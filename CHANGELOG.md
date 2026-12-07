@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to this portfolio are recorded here, newest first.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+
+- Terminal commands: `?` as a help shortcut, combined `ls` flags such as
+  `-la`, `contact`, `echo`, and `open` as an alias for `cd`.
+- Copy-email button in the contact section, with clipboard feedback.
+- Print styles that drop navigation and decorative layers.
+- `robots.txt`, `sitemap.xml`, web app manifest, `humans.txt`, structured
+  `Person` data, and a custom `404.html` for GitHub Pages.
+- Build-time asset check (`scripts/check-assets.mjs`) so broken local
+  references fail the build instead of shipping.
+- Pull-request CI (lint, type check, asset check) and weekly Dependabot
+  updates for npm and GitHub Actions.
+
+### Changed
+
+- Sections are now associated with their headings for screen readers, and
+  decorative navigation icons are hidden from assistive technology.
+- The reveal-delay style is shared through a single `revealDelay` helper.
