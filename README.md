@@ -60,9 +60,11 @@ scripts/        build-time checks and the GitHub snapshot refresh
 ```bash
 npm install          # install dependencies
 npm run dev          # dev server with HMR
-npm run build        # type-check + production build into dist/
+npm run build        # asset + CV checks, type-check, then production build into dist/
+npm run check        # lint + type-check + asset reference check
 npm run typecheck    # type-check only
 npm run lint         # lint
+npm run check:assets # verify local /public assets referenced by the content exist
 npm run preview      # serve the production build locally
 npm run refresh:github   # refresh the GitHub data snapshot
 ```
