@@ -43,6 +43,7 @@ export const COMMANDS = [
   '?',
   'ls',
   'cd',
+  'open',
   'pwd',
   'whoami',
   'skills',
@@ -117,6 +118,7 @@ function helpLines(): TerminalLine[] {
     text('  ls              list every public repository'),
     text('  ls -l           list repositories with language and description'),
     text('  cd <project>    open a project on GitHub'),
+    text('  open <project>  alias for cd'),
     text('  pwd             print the working directory'),
     text('  whoami          print my name and role'),
     text('  skills          list my skill groups'),
@@ -230,6 +232,7 @@ export function execute(rawInput: string, ctx: TerminalContext): CommandResult {
     }
 
     case 'cd':
+    case 'open':
       return cdLines(args.join(' '), ctx)
 
     case 'pwd':
@@ -273,7 +276,7 @@ export function complete(rawInput: string, ctx: TerminalContext): Completion | n
   }
 
   const head = input.slice(0, spaceIndex).trim().toLowerCase()
-  if (head !== 'cd') return null
+  if (head !== 'cd' && head !== 'open') return null
 
   const argument = input.slice(spaceIndex + 1)
   const prefix = argument.replace(/["']/g, '').trim().toLowerCase()
@@ -284,7 +287,7 @@ export function complete(rawInput: string, ctx: TerminalContext): Completion | n
     .map((repo) => repo.name)
     .sort((a, b) => a.localeCompare(b))
 
-  if (matches.length === 1) return { value: `cd "${matches[0]}" ` }
+  if (matches.length === 1) return { value: `${head} "${matches[0]}" ` }
   if (matches.length > 1) return { suggestions: matches.slice(0, SUGGESTION_LIMIT) }
   return null
 }
