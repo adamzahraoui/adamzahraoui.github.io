@@ -163,6 +163,7 @@ export function Hero() {
                     width={1254}
                     height={1254}
                     loading="eager"
+                    fetchPriority="high"
                     decoding="async"
                     className="avatar-float aspect-square w-full object-cover object-[50%_33%]"
                   />
