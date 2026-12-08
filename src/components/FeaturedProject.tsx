@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type KeyboardEvent } from 'react'
 import { ArrowUpRight, GitFork, Maximize2 } from 'lucide-react'
 import type { Project } from '../data/portfolio'
 import { Reveal } from './Reveal'
@@ -12,6 +12,17 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
   const previews = project.preview ?? []
   const [active, setActive] = useState(0)
   const current = previews[active] ?? previews[0]
+
+  const onSwitcherKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (previews.length < 2) return
+    if (event.key === 'ArrowRight') {
+      event.preventDefault()
+      setActive((value) => (value + 1) % previews.length)
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault()
+      setActive((value) => (value - 1 + previews.length) % previews.length)
+    }
+  }
 
   return (
     <Reveal>
@@ -144,7 +155,12 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
                 </div>
               </a>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Project screenshots">
+              <div
+                className="mt-4 flex flex-wrap items-center gap-2"
+                role="group"
+                aria-label="Project screenshots"
+                onKeyDown={onSwitcherKeyDown}
+              >
                 {previews.map((preview, index) => (
                   <button
                     key={preview.src}
