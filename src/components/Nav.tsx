@@ -151,20 +151,26 @@ export function Nav() {
         className="border-t border-line bg-bg-elevated md:hidden"
       >
         <ul className="mx-auto w-full max-w-6xl px-5 py-3 sm:px-8">
-          {portfolio.nav.map((item, index) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-between border-b border-line py-3 text-base text-ink last:border-b-0"
-              >
-                {item.label}
-                <span aria-hidden="true" className="font-mono text-xs text-muted">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-              </a>
-            </li>
-          ))}
+          {portfolio.nav.map((item, index) => {
+            const isActive = active === item.href
+            return (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`flex items-center justify-between border-b border-line py-3 text-base last:border-b-0 ${
+                    isActive ? 'text-accent' : 'text-ink'
+                  }`}
+                >
+                  {item.label}
+                  <span aria-hidden="true" className="font-mono text-xs text-muted">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </a>
+              </li>
+            )
+          })}
           <li className="pt-3 pb-1">
             <a
               href={portfolio.hero.secondaryAction.href}
