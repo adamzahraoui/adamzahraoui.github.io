@@ -49,6 +49,7 @@ export const COMMANDS = [
   'skills',
   'contact',
   'echo',
+  'date',
   'clear',
 ] as const
 
@@ -124,6 +125,7 @@ function helpLines(): TerminalLine[] {
     text('  skills          list my skill groups'),
     text('  contact         show how to reach me'),
     text('  echo <text>     print the given text'),
+    text('  date            print the current date and time'),
     text('  clear           clear the terminal'),
     blank(),
     text('Examples'),
@@ -249,6 +251,19 @@ export function execute(rawInput: string, ctx: TerminalContext): CommandResult {
 
     case 'echo':
       return { lines: [text(args.join(' '))] }
+
+    case 'date': {
+      const formatted = new Intl.DateTimeFormat('en-GB', {
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      }).format(new Date())
+      return { lines: [text(formatted)] }
+    }
 
     case 'clear':
       return { lines: [], clear: true }
