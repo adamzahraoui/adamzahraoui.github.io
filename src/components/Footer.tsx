@@ -8,7 +8,10 @@ export function Footer() {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div className="flex items-baseline gap-3">
           <span className="font-mono text-xs tracking-[0.2em] text-ink">{brand.monogram}</span>
-          <span className="text-sm text-muted">{brand.name}</span>
+          <span className="text-sm text-muted">
+            {brand.name} · ©{' '}
+            <time dateTime={String(new Date().getFullYear())}>{new Date().getFullYear()}</time>
+          </span>
         </div>
 
         <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
