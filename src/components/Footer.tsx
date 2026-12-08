@@ -1,5 +1,7 @@
 import { portfolio, github } from '../data/portfolio'
 
+const CURRENT_YEAR = new Date().getFullYear()
+
 export function Footer() {
   const { footer, brand } = portfolio
 
@@ -10,7 +12,7 @@ export function Footer() {
           <span className="font-mono text-xs tracking-[0.2em] text-ink">{brand.monogram}</span>
           <span className="text-sm text-muted">
             {brand.name} · ©{' '}
-            <time dateTime={String(new Date().getFullYear())}>{new Date().getFullYear()}</time>
+            <time dateTime={String(CURRENT_YEAR)}>{CURRENT_YEAR}</time>
           </span>
         </div>
 
