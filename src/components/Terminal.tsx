@@ -107,6 +107,9 @@ export function Terminal() {
   }
 
   const showSuggestions = (input: string, suggestions: string[], isCommand: boolean) => {
+    const head = input.trim().split(/\s+/)[0]?.toLowerCase()
+    const verb = head === 'open' ? 'open' : 'cd'
+
     setLines((previous) => {
       const next = [...previous]
       if (input.trim()) next.push({ kind: 'command', text: input })
@@ -114,8 +117,8 @@ export function Terminal() {
       for (const name of suggestions) {
         next.push({
           kind: 'suggestion',
-          label: isCommand ? name : `cd ${name}`,
-          command: isCommand ? `${name} ` : `cd "${name}"`,
+          label: isCommand ? name : `${verb} ${name}`,
+          command: isCommand ? `${name} ` : `${verb} "${name}"`,
         })
       }
       next.push({ kind: 'text', text: 'Pick one, or type a longer name.' })
