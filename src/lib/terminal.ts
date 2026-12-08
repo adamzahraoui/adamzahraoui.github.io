@@ -50,6 +50,7 @@ export const COMMANDS = [
   'contact',
   'echo',
   'date',
+  'exit',
   'clear',
 ] as const
 
@@ -126,6 +127,7 @@ function helpLines(): TerminalLine[] {
     text('  contact         show how to reach me'),
     text('  echo <text>     print the given text'),
     text('  date            print the current date and time'),
+    text('  exit            note about leaving this simulated terminal'),
     text('  clear           clear the terminal'),
     blank(),
     text('Examples'),
@@ -264,6 +266,14 @@ export function execute(rawInput: string, ctx: TerminalContext): CommandResult {
       }).format(new Date())
       return { lines: [text(formatted)] }
     }
+
+    case 'exit':
+      return {
+        lines: [
+          text('This is a simulated terminal inside the page — there is nowhere to exit to.'),
+          text('Scroll on, or type help to keep exploring.'),
+        ],
+      }
 
     case 'clear':
       return { lines: [], clear: true }
