@@ -10,6 +10,7 @@ and contact.
 ## Contents
 
 - [Requirements](#requirements)
+- [Deployment](#deployment)
 - [Stack](#stack)
 - [Commands](#commands)
 - [Editing the content](#editing-the-content)
@@ -32,6 +33,23 @@ The build is fully static: `npm run build` type-checks the project and writes
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), while
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs lint and type checks
 on pull requests.
+
+## Deployment
+
+Pushes to `main` (or a manual `workflow_dispatch` run) build the site with
+Node 22 and publish `dist/` via the official Pages actions; no branch-based
+publishing is used.
+
+The custom domain is declared twice on purpose:
+
+- `CNAME` in the repository root — the GitHub Pages setting for this
+  user-site repository.
+- `public/CNAME` — copied into `dist/` by Vite, so the built artifact also
+  carries the domain at its root.
+
+If the domain ever changes, update both files plus the absolute URLs in
+`index.html`, `public/robots.txt`, `public/sitemap.xml` and
+`public/.well-known/security.txt`.
 
 ## Stack
 
