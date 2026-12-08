@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
 import { GithubIcon, LinkedinIcon, type IconProps } from './BrandIcons'
 import { portfolio } from '../data/portfolio'
@@ -21,13 +21,22 @@ const icons: Record<string, (props: IconProps) => ReactNode> = {
 
 function CopyEmailButton({ email }: { email: string }) {
   const [copied, setCopied] = useState(false)
+  const timerRef = useRef<number | null>(null)
+
+  useEffect(
+    () => () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current)
+    },
+    [],
+  )
 
   const copy = async () => {
     if (!navigator.clipboard) return
     try {
       await navigator.clipboard.writeText(email)
       setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current)
+      timerRef.current = window.setTimeout(() => setCopied(false), 2000)
     } catch {
       /* clipboard blocked: the mailto link still works */
     }
