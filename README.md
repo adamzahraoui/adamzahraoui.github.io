@@ -248,12 +248,14 @@ in sync if the custom domain ever changes.
   completion are pure functions in `src/lib/terminal.ts`. The component only
   handles state (output lines, history, focus) and markup.
 - **Data:** commands read the same `github-snapshot.json` repositories and the
-  same `skills.groups` used by the rest of the page, so `ls`, `ls -l`, `cd` and
-  `skills` can never drift from the visible content.
+  same `skills.groups`, `about.intro`, `education.entries` and `contact.links`
+  used by the rest of the page, so `ls`, `ls -l`, `cd`, `about`, `education`
+  and `skills` cannot drift from the visible content.
 - **Safety:** it is a simulator. There is no `eval`, no shell, no filesystem —
   only a fixed command list (`help` / `?`, `ls` including `-l` and `-la`,
-  `cd` / `open`, `pwd`, `whoami`, `skills`, `contact`, `echo`, `clear`)
-  matched against stored repository names, skill groups and contact links.
+  `cd` / `open`, `pwd`, `whoami`, `about`, `education`, `skills`, `contact`,
+  `echo`, `date`, `exit`, `clear`) matched against stored repository names,
+  skill groups and contact links.
   Shell metacharacters are rejected, and `cd` (or its alias `open`) only ever
   navigates to a URL that exists in the snapshot.
 - **Interaction:** Enter runs, Arrow Up / Arrow Down walk history, Tab completes
