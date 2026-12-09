@@ -8,15 +8,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Terminal commands: `?` as a help shortcut, combined `ls` flags such as
-  `-la`, `contact`, `echo`, and `open` as an alias for `cd`.
+  `-la`, `contact`, `echo`, `date`, `exit`, `about`, `education`, and `open`
+  as an alias for `cd`.
 - Copy-email button in the contact section, with clipboard feedback.
 - Print styles that drop navigation and decorative layers.
 - `robots.txt`, `sitemap.xml`, web app manifest, `humans.txt`, structured
   `Person` data, and a custom `404.html` for GitHub Pages.
 - Build-time asset check (`scripts/check-assets.mjs`) so broken local
   references fail the build instead of shipping.
-- Pull-request CI (lint, type check, asset check) and weekly Dependabot
-  updates for npm and GitHub Actions.
+- Pull-request CI (lint, type check, asset check), weekly Dependabot updates
+  for npm and GitHub Actions, and a `security.txt` alongside the security
+  policy.
+- Contributing guide, pull-request template and bug-report issue template.
+- Arrow-key navigation for the featured screenshot switcher, a focusable
+  `<main>` for the skip link, and current-section highlighting in the mobile
+  menu.
 
 ### Changed
 
