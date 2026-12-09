@@ -84,7 +84,7 @@ export function Hero() {
               <a
                 href={hero.secondaryAction.href}
                 target="_blank"
-                rel="noreferrer noopener"
+                rel="me noreferrer noopener"
                 className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-5 py-3 text-sm font-medium text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
               >
                 <GithubIcon size={16} aria-hidden="true" />
