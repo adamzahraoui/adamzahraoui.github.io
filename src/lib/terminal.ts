@@ -18,6 +18,7 @@ export interface TerminalContext {
   skills: SkillGroup[]
   contact: { label: string; href: string }[]
   about: string[]
+  education: { institution: string; programme: string; context: string }[]
   prompt: string
   welcome: string[]
   user: { name: string; role: string }
@@ -48,6 +49,7 @@ export const COMMANDS = [
   'pwd',
   'whoami',
   'about',
+  'education',
   'skills',
   'contact',
   'echo',
@@ -126,6 +128,7 @@ function helpLines(): TerminalLine[] {
     text('  pwd             print the working directory'),
     text('  whoami          print my name and role'),
     text('  about           print a short introduction'),
+    text('  education       print my current programme'),
     text('  skills          list my skill groups'),
     text('  contact         show how to reach me'),
     text('  echo <text>     print the given text'),
@@ -149,6 +152,17 @@ function aboutLines(paragraphs: string[]): TerminalLine[] {
   return paragraphs.flatMap((paragraph, index) =>
     index === 0 ? [text(paragraph)] : [blank(), text(paragraph)],
   )
+}
+
+function educationLines(entries: TerminalContext['education']): TerminalLine[] {
+  if (entries.length === 0) return [text('No education entries configured.')]
+  return entries.flatMap((entry, index) => {
+    const lines = [
+      text(`${entry.institution} — ${entry.programme}`),
+      text(`  ${entry.context}`),
+    ]
+    return index === entries.length - 1 ? lines : [...lines, blank()]
+  })
 }
 
 function contactLines(links: TerminalContext['contact']): TerminalLine[] {
@@ -257,6 +271,9 @@ export function execute(rawInput: string, ctx: TerminalContext): CommandResult {
 
     case 'about':
       return { lines: aboutLines(ctx.about) }
+
+    case 'education':
+      return { lines: educationLines(ctx.education) }
 
     case 'skills':
       return { lines: skillsLines(ctx.skills) }

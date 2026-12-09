@@ -37,6 +37,7 @@ const terminalContext: TerminalContext = {
   skills: portfolio.skills.groups,
   contact: portfolio.contact.links,
   about: portfolio.about.intro,
+  education: portfolio.education.entries,
   prompt: portfolio.terminal.prompt,
   pwd: portfolio.terminal.pwd,
   welcome: portfolio.terminal.welcome,
