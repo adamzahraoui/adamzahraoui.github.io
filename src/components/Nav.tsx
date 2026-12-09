@@ -28,12 +28,19 @@ export function Nav() {
       if (frame === 0) frame = window.requestAnimationFrame(update)
     }
 
+    const desktop = window.matchMedia('(min-width: 768px)')
+    const onBreakpoint = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false)
+    }
+
     update()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
+    desktop.addEventListener('change', onBreakpoint)
     return () => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
+      desktop.removeEventListener('change', onBreakpoint)
       if (frame) window.cancelAnimationFrame(frame)
     }
   }, [])
