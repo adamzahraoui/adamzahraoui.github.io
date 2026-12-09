@@ -10,6 +10,9 @@ Sections: hero, tech ticker, about, skills, featured projects (with an
 interactive screenshot showcase), an interactive project terminal, education
 and contact.
 
+Small fixes are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) for the local
+workflow, and [SECURITY.md](SECURITY.md) to report a vulnerability privately.
+
 ## Contents
 
 - [Requirements](#requirements)
