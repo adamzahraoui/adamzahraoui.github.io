@@ -36,6 +36,7 @@ const terminalContext: TerminalContext = {
   repos: [...snapshotRepos, ...projectRepos].sort((a, b) => a.name.localeCompare(b.name)),
   skills: portfolio.skills.groups,
   contact: portfolio.contact.links,
+  about: portfolio.about.intro,
   prompt: portfolio.terminal.prompt,
   pwd: portfolio.terminal.pwd,
   welcome: portfolio.terminal.welcome,

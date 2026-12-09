@@ -17,6 +17,7 @@ export interface TerminalContext {
   repos: RepoRef[]
   skills: SkillGroup[]
   contact: { label: string; href: string }[]
+  about: string[]
   prompt: string
   welcome: string[]
   user: { name: string; role: string }
@@ -46,6 +47,7 @@ export const COMMANDS = [
   'open',
   'pwd',
   'whoami',
+  'about',
   'skills',
   'contact',
   'echo',
@@ -123,6 +125,7 @@ function helpLines(): TerminalLine[] {
     text('  open <project>  alias for cd'),
     text('  pwd             print the working directory'),
     text('  whoami          print my name and role'),
+    text('  about           print a short introduction'),
     text('  skills          list my skill groups'),
     text('  contact         show how to reach me'),
     text('  echo <text>     print the given text'),
@@ -139,6 +142,13 @@ function helpLines(): TerminalLine[] {
 function lsLines(repos: RepoRef[], long: boolean): TerminalLine[] {
   if (repos.length === 0) return [text('No repositories found.')]
   return repos.map((repo) => ({ kind: 'repo', repo, showLanguage: long }) as TerminalLine)
+}
+
+function aboutLines(paragraphs: string[]): TerminalLine[] {
+  if (paragraphs.length === 0) return [text('No introduction configured.')]
+  return paragraphs.flatMap((paragraph, index) =>
+    index === 0 ? [text(paragraph)] : [blank(), text(paragraph)],
+  )
 }
 
 function contactLines(links: TerminalContext['contact']): TerminalLine[] {
@@ -244,6 +254,9 @@ export function execute(rawInput: string, ctx: TerminalContext): CommandResult {
 
     case 'whoami':
       return { lines: [text(ctx.user.name), text(ctx.user.role)] }
+
+    case 'about':
+      return { lines: aboutLines(ctx.about) }
 
     case 'skills':
       return { lines: skillsLines(ctx.skills) }
