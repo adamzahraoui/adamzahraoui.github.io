@@ -75,9 +75,10 @@ export function initAnalytics(): void {
     if (window.__ga4Initialized) return
     window.__ga4Initialized = true
 
-    window.dataLayer = window.dataLayer || []
+    const dataLayer = window.dataLayer ?? []
+    window.dataLayer = dataLayer
     window.gtag = function gtag(...args: unknown[]): void {
-      window.dataLayer!.push(args)
+      dataLayer.push(args)
     }
 
     window.gtag('js', new Date())
