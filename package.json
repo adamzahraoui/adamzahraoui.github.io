@@ -3,6 +3,16 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "description": "Personal portfolio of Adam Zahraoui — Full Stack & DevOps student at 1337 School (UM6P).",
+  "author": "Adam Zahraoui <adamzahraoui1337@gmail.com> (https://adamzahraoui.me/)",
+  "homepage": "https://adamzahraoui.me/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adamzahraoui/adamzahraoui.github.io.git"
+  },
+  "bugs": {
+    "url": "https://github.com/adamzahraoui/adamzahraoui.github.io/issues"
+  },
   "engines": {
     "node": ">=22"
   },
