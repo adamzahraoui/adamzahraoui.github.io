@@ -1,0 +1,44 @@
+name: Bug report
+description: Report a broken page, link, layout or accessibility problem
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. If this is a security issue, please
+        follow [SECURITY.md](../blob/main/SECURITY.md) instead of opening a
+        public issue.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Firefox 130 on Linux, iPhone Safari, ...
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or extra context
+    validations:
+      required: false
