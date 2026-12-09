@@ -9,6 +9,7 @@
 ------------------------------------------------------------------- */
 :root {
   color-scheme: light;
+  accent-color: var(--accent);
   --bg: #f4f6fb;
   --bg-elevated: #ffffff;
   --surface: #ffffff;
@@ -79,6 +80,7 @@ html {
 body {
   background-color: var(--bg);
   color: var(--ink);
+  caret-color: var(--accent);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
