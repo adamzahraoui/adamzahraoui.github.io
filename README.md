@@ -286,6 +286,21 @@ To change the wording of a command's output, edit the relevant function in
   `aria-live="polite"` region, keyboard focus is never trapped (Tab only
   completes when a match exists), and the input is not autofocused on load.
 
+## Browser support
+
+The site targets current evergreen browsers (Chrome, Edge, Firefox and Safari).
+It uses CSS custom properties, `color-mix`-free Tailwind v4 output, and
+`Intl.DateTimeFormat` in the terminal. Graceful fallbacks cover the two places
+that rely on newer APIs:
+
+- Without `IntersectionObserver`, every `.reveal` block is shown immediately
+  instead of staying hidden.
+- Without `navigator.clipboard`, the copy-email button is inert but the
+  `mailto:` link still works.
+
+`<noscript>` content gives no-JavaScript visitors direct links to the CVs and
+profiles. Internet Explorer is not supported.
+
 ## Content provenance
 
 Only verifiable public information is used:
