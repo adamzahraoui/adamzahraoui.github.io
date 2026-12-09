@@ -76,8 +76,13 @@ src/
   index.css     Tailwind entry point and design tokens
 public/         CVs, images, icons and static SEO files
 scripts/        build-time checks and the GitHub snapshot refresh
-.github/        Pages deployment and pull-request CI workflows
+.github/        deploy, CI, Dependabot and PR/issue templates
+CONTRIBUTING.md Contributor workflow and pull-request checklist
+SECURITY.md     Private vulnerability reporting policy
+CHANGELOG.md    Notable changes, newest first
+CNAME           Custom-domain declaration (also copied via public/CNAME)
 ```
+
 
 ## Commands
 
