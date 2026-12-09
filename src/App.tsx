@@ -17,7 +17,7 @@ export default function App() {
       <AmbientBackground />
       <div className="relative z-10">
         <Nav />
-        <main id="main">
+        <main id="main" tabIndex={-1}>
           <Hero />
           <TechTicker />
           <About />
