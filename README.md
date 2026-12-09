@@ -1,5 +1,8 @@
 # Adam Zahraoui — Developer Portfolio
 
+[![Deploy to GitHub Pages](https://github.com/adamzahraoui/adamzahraoui.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/adamzahraoui/adamzahraoui.github.io/actions/workflows/deploy.yml)
+[![CI](https://github.com/adamzahraoui/adamzahraoui.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/adamzahraoui/adamzahraoui.github.io/actions/workflows/ci.yml)
+
 A single-page portfolio built from the public GitHub profile of [adamzahraoui](https://github.com/adamzahraoui).
 All copy is curated in one typed file, and the site renders instantly from static assets — no GitHub API calls at runtime, no tokens in the frontend.
 
