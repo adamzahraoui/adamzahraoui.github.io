@@ -83,7 +83,7 @@ export function Contact() {
             <Reveal key={link.label} delay={index * 70}>
               <a
                 href={link.href}
-                {...(isExternal ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
+                {...(isExternal ? { target: '_blank', rel: 'me noreferrer noopener' } : {})}
                 className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent"
               >
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface-2 text-accent transition-colors group-hover:border-accent">
