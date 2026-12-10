@@ -5,7 +5,8 @@ import { trackCvDownload } from '../lib/analytics'
 import { revealDelay } from '../lib/motion'
 
 export function Hero() {
-  const { hero, meta, brand } = portfolio
+  const { hero, meta, brand, contact } = portfolio
+  const emailLink = contact.links.find((link) => link.href.startsWith('mailto:'))
 
   return (
     <section id="top" className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
@@ -90,6 +91,18 @@ export function Hero() {
                 <GithubIcon size={16} aria-hidden="true" />
                 {hero.secondaryAction.label}
               </a>
+
+              {emailLink ? (
+                <p className="text-sm text-muted">
+                  Or email{' '}
+                  <a
+                    href={emailLink.href}
+                    className="font-medium text-accent underline-offset-4 transition-colors hover:text-accent-strong hover:underline"
+                  >
+                    {emailLink.href.replace('mailto:', '')}
+                  </a>
+                </p>
+              ) : null}
             </div>
 
             <div
