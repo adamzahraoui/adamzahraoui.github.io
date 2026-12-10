@@ -2,11 +2,31 @@
   "name": "Adam Zahraoui — Full Stack & DevOps Student",
   "short_name": "Adam Zahraoui",
   "description": "Portfolio of Adam Zahraoui, Full Stack Development and DevOps student at 1337 School (UM6P).",
+  "id": "/",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "browser",
   "background_color": "#070c17",
   "theme_color": "#070c17",
+  "shortcuts": [
+    {
+      "name": "View CV",
+      "short_name": "CV",
+      "url": "/cv/adam-zahraoui-cv.html"
+    },
+    {
+      "name": "Projects",
+      "short_name": "Projects",
+      "url": "/#projects"
+    },
+    {
+      "name": "Contact",
+      "short_name": "Contact",
+      "url": "/#contact"
+    }
+  ],
   "icons": [
     {
       "src": "/favicon.svg",
