@@ -439,7 +439,7 @@ export const portfolio = {
       'Type help to get started.',
     ],
     cdHint: 'cd <project> opens that project on GitHub in this tab.',
-    quickCommands: ['help', 'ls', 'ls -l', 'skills', 'cd Inception', 'cd zahraoui-cover'],
+    quickCommands: ['help', 'ls', 'ls -l', 'about', 'skills', 'cd zahraoui-cover'],
     inputLabel: 'Terminal command input',
     outputLabel: 'Terminal output',
   },
