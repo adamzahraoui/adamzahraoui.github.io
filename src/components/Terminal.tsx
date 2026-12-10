@@ -278,6 +278,7 @@ export function Terminal() {
           spellCheck={false}
           enterKeyHint="go"
           aria-describedby="terminal-hint"
+          name="terminal-command"
           className="min-w-0 flex-1 bg-transparent font-mono text-[13px] text-ink focus:outline-none"
         />
       </div>
