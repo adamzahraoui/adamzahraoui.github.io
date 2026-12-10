@@ -107,6 +107,7 @@ export function Projects() {
                     href={project.demoUrl}
                     target="_blank"
                     rel="noreferrer noopener"
+                    aria-label={`Open the ${project.name} live demo in a new tab`}
                     className="relative z-20 inline-flex items-center gap-1.5 text-muted transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                   >
                     Live demo
