@@ -11,7 +11,8 @@ interactive screenshot showcase), an interactive project terminal, education
 and contact.
 
 Small fixes are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) for the local
-workflow, and [SECURITY.md](SECURITY.md) to report a vulnerability privately.
+workflow, [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for expectations, and
+[SECURITY.md](SECURITY.md) to report a vulnerability privately.
 
 ## Contents
 
@@ -78,6 +79,7 @@ public/         CVs, images, icons and static SEO files
 scripts/        build-time checks and the GitHub snapshot refresh
 .github/        deploy, CI, Dependabot and PR/issue templates
 CONTRIBUTING.md Contributor workflow and pull-request checklist
+CODE_OF_CONDUCT.md  Community expectations and enforcement
 SECURITY.md     Private vulnerability reporting policy
 CHANGELOG.md    Notable changes, newest first
 CNAME           Custom-domain declaration (also copied via public/CNAME)
