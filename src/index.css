@@ -54,6 +54,21 @@
   --status: #34d399;
 }
 
+/* Stronger borders and muted text when the visitor asks for more contrast. */
+@media (prefers-contrast: more) {
+  :root {
+    --line: #97a3ba;
+    --line-strong: #65728a;
+    --muted: #38445a;
+  }
+
+  .dark {
+    --line: rgba(165, 195, 245, 0.5);
+    --line-strong: rgba(190, 213, 255, 0.8);
+    --muted: #c8d4eb;
+  }
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-elevated: var(--bg-elevated);
