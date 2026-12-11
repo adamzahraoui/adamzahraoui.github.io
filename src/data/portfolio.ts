@@ -496,6 +496,7 @@ export const portfolio = {
     links: [
       { label: 'GitHub', href: profile.htmlUrl },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/adam-zahraoui-a9bb8a32a/' },
+      { label: 'Email', href: `mailto:${profile.blog}` },
     ],
   },
 

@@ -17,17 +17,19 @@ export function Footer() {
         </div>
 
         <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          {footer.links.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="me noreferrer noopener"
-              className="text-sm text-muted transition-colors hover:text-accent"
-            >
-              {link.label}
-            </a>
-          ))}
+          {footer.links.map((link) => {
+            const external = !link.href.startsWith('mailto:')
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                {...(external ? { target: '_blank', rel: 'me noreferrer noopener' } : {})}
+                className="text-sm text-muted transition-colors hover:text-accent"
+              >
+                {link.label}
+              </a>
+            )
+          })}
           <a
             href="#top"
             className="text-sm text-muted transition-colors hover:text-accent"
