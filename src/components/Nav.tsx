@@ -132,7 +132,7 @@ export function Nav() {
           <a
             href={portfolio.hero.secondaryAction.href}
             target="_blank"
-            rel="noreferrer noopener"
+            rel="me noreferrer noopener"
             className="hidden h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm text-muted transition-colors hover:border-line-strong hover:text-ink sm:inline-flex"
           >
             <GithubIcon size={16} aria-hidden="true" />
