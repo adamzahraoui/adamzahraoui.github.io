@@ -152,6 +152,7 @@ export function Hero() {
                       rel="noreferrer noopener"
                       lang={language.code}
                       hrefLang={language.code}
+                      type="text/html"
                       aria-label={`${hero.cv.viewLabel} — ${language.label} (opens in a new tab)`}
                       className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-2 px-3 py-2 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent"
                     >
