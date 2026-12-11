@@ -289,10 +289,12 @@ To change the wording of a command's output, edit the relevant function in
   keyboard-operable navigation, visible focus outlines, and `aria-expanded` /
   `Escape` handling on the mobile menu.
 - Persistent light/dark toggle (`localStorage`, defaults to the system preference,
-  applied before first paint by an inline script in `index.html`).
+  applied before first paint by an inline script in `index.html`, and keeps
+  following system changes until the visitor picks a theme).
 - Entrance animations respect `prefers-reduced-motion`.
 - Colour pairs were checked against WCAG AA contrast in both themes, including
-  the terminal body, links, hint and input in both themes.
+  the terminal body, links, hint and input in both themes. Visitors who request
+  `prefers-contrast: more` get stronger borders and muted text automatically.
 - The terminal input has a real `<label>`, its output is a `role="log"` /
   `aria-live="polite"` region, keyboard focus is never trapped (Tab only
   completes when a match exists), and the input is not autofocused on load.
