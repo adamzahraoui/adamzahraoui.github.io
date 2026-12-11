@@ -252,6 +252,10 @@ A few static files in `public/` sit alongside the React bundle:
 block. Keep the absolute URLs in `index.html`, `robots.txt` and `sitemap.xml`
 in sync if the custom domain ever changes.
 
+`npm run check:assets` also requires `CNAME`, `robots.txt`, `sitemap.xml` and
+`.well-known/security.txt` to be present, so a deploy cannot silently drop
+them.
+
 ## The project terminal
 
 `src/components/Terminal.tsx` renders the “Explore my projects” section
