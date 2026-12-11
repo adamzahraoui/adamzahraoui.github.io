@@ -35,6 +35,17 @@ export function useTheme() {
     }
   }, [theme])
 
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: light)')
+    const onChange = () => {
+      if (readStoredTheme() !== null) return
+      setTheme(media.matches ? 'light' : 'dark')
+    }
+
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [])
+
   const toggle = useCallback(() => {
     setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
   }, [])
