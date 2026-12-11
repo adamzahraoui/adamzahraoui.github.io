@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const sources = ['src/data/portfolio.ts', 'index.html']
+const requiredPublicFiles = ['/CNAME', '/.well-known/security.txt', '/robots.txt', '/sitemap.xml']
 
 const ASSET_PATTERN =
   /(?<![.\w])\/[^\s'",<>]+\.(?:png|jpe?g|webp|svg|pdf|html|json|txt|xml|webmanifest)/gi
@@ -27,6 +28,12 @@ for (const file of sources) {
     const origin = referenced.get(publicPath) ?? new Set()
     origin.add(file)
     referenced.set(publicPath, origin)
+  }
+}
+
+for (const publicPath of requiredPublicFiles) {
+  if (!referenced.has(publicPath)) {
+    referenced.set(publicPath, new Set(['required public file']))
   }
 }
 
