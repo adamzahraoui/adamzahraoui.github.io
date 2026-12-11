@@ -64,7 +64,7 @@
         line-height: 1.6;
       }
 
-      a {
+      .button {
         display: inline-block;
         margin-top: 1.75rem;
         padding: 0.75rem 1.25rem;
@@ -76,13 +76,28 @@
         text-decoration: none;
       }
 
-      a:hover {
+      .button:hover {
         filter: brightness(1.1);
       }
 
-      a:focus-visible {
+      .button:focus-visible,
+      .inline-link:focus-visible {
         outline: 2px solid var(--ink);
         outline-offset: 3px;
+      }
+
+      .hint {
+        font-size: 0.8125rem;
+      }
+
+      .inline-link {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .inline-link:hover {
+        color: var(--ink);
       }
     </style>
   </head>
@@ -91,7 +106,11 @@
       <p class="code">404 — not found</p>
       <h1>This page doesn't exist</h1>
       <p>The link may be out of date, or the page may have moved. The portfolio lives on the home page.</p>
-      <a href="/">Back to the portfolio</a>
+      <a class="button" href="/">Back to the portfolio</a>
+      <p class="hint">
+        Or find me on
+        <a class="inline-link" href="https://github.com/adamzahraoui">GitHub</a>.
+      </p>
     </main>
   </body>
 </html>
