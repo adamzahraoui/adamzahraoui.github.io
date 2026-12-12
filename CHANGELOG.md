@@ -8,8 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Terminal commands: `?` as a help shortcut, combined `ls` flags such as
-  `-la`, `contact`, `echo`, `date`, `exit`, `about`, `education`, and `open`
-  as an alias for `cd`.
+  `-la`, `contact`, `history`, `echo`, `date`, `exit`, `about`, `education`,
+  and `open` as an alias for `cd`.
+- `history` lists submitted commands, and Ctrl+U clears the current input.
 - Copy-email button in the contact section, with clipboard feedback.
 - Print styles that drop navigation and decorative layers.
 - `robots.txt`, `sitemap.xml`, web app manifest, `humans.txt`, structured
@@ -26,6 +27,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Email link in the footer, a direct email action in the hero, and a GitHub
   link on the 404 page.
 - Web app manifest locale, identity, and CV / Projects / Contact shortcuts.
+- `rel="me"` identity links in the document head, and the public email in the
+  JSON-LD `Person` block.
+- The 404 page now follows the visitor's stored or system light/dark theme.
 
 ### Changed
 
@@ -35,4 +39,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The theme keeps following system changes until the visitor picks one, and
   `prefers-contrast: more` strengthens borders and muted text.
 - The asset check now also requires `CNAME`, `robots.txt`, `sitemap.xml` and
-  `.well-known/security.txt` to exist.
+  `.well-known/security.txt` to exist, and `npm run check` runs the CV check.
+- CI now runs a production build in addition to the checks on pull requests.
+- The active featured screenshot follows keyboard focus, and profile links
+  announce that they open in a new tab.
+- `.gitattributes` normalises text files to LF and marks binary assets.
