@@ -164,6 +164,13 @@ export function Terminal() {
       return
     }
 
+    if (event.key === 'u' && event.ctrlKey) {
+      event.preventDefault()
+      setValue('')
+      setHistoryIndex(null)
+      return
+    }
+
     if (event.key === 'l' && event.ctrlKey) {
       event.preventDefault()
       setLines([])
