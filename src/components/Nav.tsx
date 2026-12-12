@@ -182,7 +182,7 @@ export function Nav() {
             <a
               href={portfolio.hero.secondaryAction.href}
               target="_blank"
-              rel="noreferrer noopener"
+              rel="me noreferrer noopener"
               className="inline-flex items-center gap-2 text-sm text-accent"
               onClick={() => setOpen(false)}
             >
