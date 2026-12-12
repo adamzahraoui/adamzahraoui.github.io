@@ -27,6 +27,7 @@ export function Footer() {
                 className="text-sm text-muted transition-colors hover:text-accent"
               >
                 {link.label}
+                {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
               </a>
             )
           })}
