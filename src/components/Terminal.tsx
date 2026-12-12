@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { portfolio, github } from '../data/portfolio'
 import {
   complete,
@@ -32,7 +32,7 @@ const projectRepos = portfolio.projects.items
       !snapshotRepos.some((snapshotRepo) => snapshotRepo.name.toLowerCase() === repo.name.toLowerCase()),
   )
 
-const terminalContext: TerminalContext = {
+const baseContext: Omit<TerminalContext, 'history'> = {
   repos: [...snapshotRepos, ...projectRepos].sort((a, b) => a.name.localeCompare(b.name)),
   skills: portfolio.skills.groups,
   contact: portfolio.contact.links,
@@ -62,11 +62,16 @@ function groupLines(lines: TerminalLine[]): TerminalLine[][] {
 
 export function Terminal() {
   const { terminal } = portfolio
-  const [lines, setLines] = useState<TerminalLine[]>(() => initialLines(terminalContext))
+  const [lines, setLines] = useState<TerminalLine[]>(() => initialLines(baseContext))
   const [value, setValue] = useState('')
   const [history, setHistory] = useState<string[]>([])
   const [historyIndex, setHistoryIndex] = useState<number | null>(null)
   const [navigateTo, setNavigateTo] = useState<string | null>(null)
+
+  const terminalContext = useMemo<TerminalContext>(
+    () => ({ ...baseContext, history }),
+    [history],
+  )
 
   const inputRef = useRef<HTMLInputElement>(null)
   const outputRef = useRef<HTMLDivElement>(null)

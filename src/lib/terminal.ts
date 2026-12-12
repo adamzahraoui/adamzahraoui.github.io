@@ -19,6 +19,7 @@ export interface TerminalContext {
   contact: { label: string; href: string }[]
   about: string[]
   education: { institution: string; programme: string; context: string }[]
+  history: string[]
   prompt: string
   welcome: string[]
   user: { name: string; role: string }
@@ -52,6 +53,7 @@ export const COMMANDS = [
   'education',
   'skills',
   'contact',
+  'history',
   'echo',
   'date',
   'exit',
@@ -131,6 +133,7 @@ function helpLines(): TerminalLine[] {
     text('  education       print my current programme'),
     text('  skills          list my skill groups'),
     text('  contact         show how to reach me'),
+    text('  history         list the commands you have run'),
     text('  echo <text>     print the given text'),
     text('  date            print the current date and time'),
     text('  exit            note about leaving this simulated terminal'),
@@ -168,6 +171,11 @@ function educationLines(entries: TerminalContext['education']): TerminalLine[] {
 function contactLines(links: TerminalContext['contact']): TerminalLine[] {
   if (links.length === 0) return [text('No contact links configured.')]
   return links.map((link) => text(`${link.label}: ${link.href}`))
+}
+
+function historyLines(entries: string[]): TerminalLine[] {
+  if (entries.length === 0) return [text('No commands yet.')]
+  return entries.map((entry, index) => text(`${String(index + 1).padStart(3, ' ')}  ${entry}`))
 }
 
 function skillsLines(skills: SkillGroup[]): TerminalLine[] {
@@ -281,6 +289,9 @@ export function execute(rawInput: string, ctx: TerminalContext): CommandResult {
     case 'contact':
       return { lines: contactLines(ctx.contact) }
 
+    case 'history':
+      return { lines: historyLines(ctx.history) }
+
     case 'echo':
       return { lines: [text(args.join(' '))] }
 
@@ -348,6 +359,6 @@ export function complete(rawInput: string, ctx: TerminalContext): Completion | n
 }
 
 /** Lines shown when the terminal is first rendered. */
-export function initialLines(ctx: TerminalContext): TerminalLine[] {
+export function initialLines(ctx: Pick<TerminalContext, 'welcome'>): TerminalLine[] {
   return [...ctx.welcome.map((line) => text(line)), blank()]
 }
