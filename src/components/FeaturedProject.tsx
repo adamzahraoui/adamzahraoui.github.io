@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from 'react'
+import { useRef, useState, type KeyboardEvent } from 'react'
 import { ArrowUpRight, GitFork, Maximize2 } from 'lucide-react'
 import type { Project } from '../data/portfolio'
 import { Reveal } from './Reveal'
@@ -12,16 +12,16 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
   const previews = project.preview ?? []
   const [active, setActive] = useState(0)
   const current = previews[active] ?? previews[0]
+  const switcherRef = useRef<Array<HTMLButtonElement | null>>([])
 
   const onSwitcherKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (previews.length < 2) return
-    if (event.key === 'ArrowRight') {
-      event.preventDefault()
-      setActive((value) => (value + 1) % previews.length)
-    } else if (event.key === 'ArrowLeft') {
-      event.preventDefault()
-      setActive((value) => (value - 1 + previews.length) % previews.length)
-    }
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+    event.preventDefault()
+    const step = event.key === 'ArrowRight' ? 1 : -1
+    const next = (active + step + previews.length) % previews.length
+    setActive(next)
+    switcherRef.current[next]?.focus()
   }
 
   return (
@@ -165,6 +165,9 @@ export function FeaturedProject({ project }: FeaturedProjectProps) {
                   <button
                     key={preview.src}
                     type="button"
+                    ref={(element) => {
+                      switcherRef.current[index] = element
+                    }}
                     onClick={() => setActive(index)}
                     aria-pressed={index === active}
                     className={`inline-flex min-h-10 items-center rounded-md border px-3 py-2 font-mono text-[11px] transition-colors ${
