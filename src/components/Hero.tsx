@@ -90,6 +90,7 @@ export function Hero() {
               >
                 <GithubIcon size={16} aria-hidden="true" />
                 {hero.secondaryAction.label}
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
 
               {emailLink ? (
