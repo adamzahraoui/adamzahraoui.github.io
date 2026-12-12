@@ -96,6 +96,7 @@ export function Contact() {
                     aria-hidden="true"
                     className="text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
                   />
+                  {isExternal ? <span className="sr-only"> (opens in a new tab)</span> : null}
                 </span>
                 <span className="mt-1.5 text-sm leading-relaxed text-muted">
                   {link.description}
