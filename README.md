@@ -38,8 +38,8 @@ workflow, [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for expectations, and
 The build is fully static: `npm run build` type-checks the project and writes
 `dist/`. Pushes to `main` deploy that folder to GitHub Pages through
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), while
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs lint and type checks
-on pull requests.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs the full check and a
+production build on pull requests.
 
 ## Deployment
 
@@ -83,6 +83,7 @@ CODE_OF_CONDUCT.md  Community expectations and enforcement
 SECURITY.md     Private vulnerability reporting policy
 CHANGELOG.md    Notable changes, newest first
 CNAME           Custom-domain declaration (also copied via public/CNAME)
+.gitattributes  LF line endings and binary-asset handling
 ```
 
 
@@ -92,10 +93,11 @@ CNAME           Custom-domain declaration (also copied via public/CNAME)
 npm install          # install dependencies
 npm run dev          # dev server with HMR
 npm run build        # asset + CV checks, type-check, then production build into dist/
-npm run check        # lint + type-check + asset reference check
+npm run check        # lint + type-check + asset and CV checks
 npm run typecheck    # type-check only
 npm run lint         # lint
 npm run check:assets # verify local /public assets referenced by the content exist
+npm run check:cv     # verify declared CV files exist and PDFs are real PDFs
 npm run preview      # serve the production build locally
 npm run refresh:github   # refresh the GitHub data snapshot
 ```
@@ -245,12 +247,13 @@ A few static files in `public/` sit alongside the React bundle:
 | `robots.txt` | Allows crawling and points at the sitemap. |
 | `sitemap.xml` | Canonical URL for `https://adamzahraoui.me/`. |
 | `manifest.webmanifest` | Name, colours, locale and CV / Projects / Contact shortcuts. |
-| `404.html` | Branded fallback that GitHub Pages serves for unknown paths. |
+| `404.html` | Branded fallback that GitHub Pages serves for unknown paths; it follows the visitor's light/dark preference. |
 
 `index.html` carries the canonical, Open Graph and Twitter tags, `robots` and
-`strict-origin-when-cross-origin` referrer metadata, and a JSON-LD `Person`
-block. Keep the absolute URLs in `index.html`, `robots.txt` and `sitemap.xml`
-in sync if the custom domain ever changes.
+`strict-origin-when-cross-origin` referrer metadata, `rel="me"` identity links,
+and a JSON-LD `Person` block (including the public contact email). Keep the
+absolute URLs in `index.html`, `robots.txt` and `sitemap.xml` in sync if the
+custom domain ever changes.
 
 `npm run check:assets` also requires `CNAME`, `robots.txt`, `sitemap.xml` and
 `.well-known/security.txt` to be present, so a deploy cannot silently drop
@@ -271,14 +274,14 @@ them.
 - **Safety:** it is a simulator. There is no `eval`, no shell, no filesystem —
   only a fixed command list (`help` / `?`, `ls` including `-l` and `-la`,
   `cd` / `open`, `pwd`, `whoami`, `about`, `education`, `skills`, `contact`,
-  `echo`, `date`, `exit`, `clear`) matched against stored repository names,
-  skill groups and contact links.
+  `history`, `echo`, `date`, `exit`, `clear`) matched against stored repository
+  names, skill groups and contact links.
   Shell metacharacters are rejected, and `cd` (or its alias `open`) only ever
   navigates to a URL that exists in the snapshot.
 - **Interaction:** Enter runs, Arrow Up / Arrow Down walk history, Tab completes
   commands and project names (and releases focus when nothing matches),
-  Ctrl+L clears while the input is focused. Quick-command buttons cover the
-  common cases on touch devices.
+  Ctrl+L clears the output and Ctrl+U clears the current input while the input
+  is focused. Quick-command buttons cover the common cases on touch devices.
 
 To change the wording of a command's output, edit the relevant function in
 `src/lib/terminal.ts` (`helpLines`, `NOT_FOUND_MESSAGE`, `cdLines`, …).

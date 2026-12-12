@@ -15,12 +15,11 @@ npm run dev        # local dev server with HMR
 ## Before opening a pull request
 
 ```bash
-npm run check      # lint + type check + asset reference check
-npm run build      # full production build (also runs the CV check)
+npm run check      # lint + type check + asset and CV checks
+npm run build      # full production build (also repeats the build-time checks)
 ```
 
-Both must pass. Pull requests are checked by the CI workflow with the same
-commands.
+Both must pass. Pull requests run the same check and a production build in CI.
 
 ## Editing content
 
@@ -29,8 +28,8 @@ commands.
 - Terminal wording lives in [`src/lib/terminal.ts`](src/lib/terminal.ts).
 - Images and CV files go under `public/`; never invent a URL — a project card
   only links somewhere when its repository is public.
-- After editing content, run `npm run check:assets` to confirm every
-  referenced local file exists.
+- After editing content, run `npm run check` (or at least `npm run check:assets`
+  and `npm run check:cv`) to confirm every referenced local file exists.
 
 ## Ground rules
 
