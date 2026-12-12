@@ -304,6 +304,7 @@ export function execute(rawInput: string, ctx: TerminalContext): CommandResult {
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
+        timeZoneName: 'short',
       }).format(new Date())
       return { lines: [text(formatted)] }
     }
