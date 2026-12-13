@@ -98,6 +98,7 @@ npm run typecheck    # type-check only
 npm run lint         # lint
 npm run check:assets # verify local /public assets referenced by the content exist
 npm run check:cv     # verify declared CV files exist and PDFs are real PDFs
+npm run check:audit # audit dependencies for known advisories
 npm run preview      # serve the production build locally
 npm run refresh:github   # refresh the GitHub data snapshot
 ```
@@ -281,7 +282,8 @@ them.
 - **Interaction:** Enter runs, Arrow Up / Arrow Down walk history, Tab completes
   commands and project names (and releases focus when nothing matches),
   Ctrl+L clears the output and Ctrl+U clears the current input while the input
-  is focused. Quick-command buttons cover the common cases on touch devices.
+  is focused. Quick-command buttons cover the common cases on touch devices,
+  including `clear`.
 
 To change the wording of a command's output, edit the relevant function in
 `src/lib/terminal.ts` (`helpLines`, `NOT_FOUND_MESSAGE`, `cdLines`, …).
@@ -338,6 +340,10 @@ were invented. There is no employment/experience section because no such
 information exists in those sources. Repository languages are reported as
 project evidence, not as skill claims. Projects are marked “Coursework” or
 “Pair project” to distinguish them from independent work.
+
+Feature ideas are welcome as well — open an issue using the
+[feature request template](.github/ISSUE_TEMPLATE/feature_request.yml) and keep
+suggestions small and verifiable.
 
 ## Troubleshooting
 
