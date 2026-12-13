@@ -120,6 +120,7 @@ export function Nav() {
             onClick={toggle}
             aria-label={nextLabel}
             title={nextLabel}
+            aria-pressed={theme === 'dark'}
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-ink"
           >
             {theme === 'dark' ? (
