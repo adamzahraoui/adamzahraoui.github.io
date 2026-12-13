@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest an idea for this portfolio
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Feature ideas are welcome. Please keep suggestions small, focused, and
+        verifiable — this is a personal portfolio, not a general-purpose app.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to see?
+      description: A clear description of the feature or improvement.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful?
+      description: How would this help visitors of the portfolio?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any other approaches you thought of.
+    validations:
+      required: false
