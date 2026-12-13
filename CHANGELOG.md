@@ -10,7 +10,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Terminal commands: `?` as a help shortcut, combined `ls` flags such as
   `-la`, `contact`, `history`, `echo`, `date`, `exit`, `about`, `education`,
   and `open` as an alias for `cd`.
-- `history` lists submitted commands, and Ctrl+U clears the current input.
+- `history` lists submitted commands, and Ctrl+U clears the current input
+  while Ctrl+L clears the output.
+- The terminal quick actions now include `clear`.
 - Copy-email button in the contact section, with clipboard feedback.
 - Print styles that drop navigation and decorative layers.
 - `robots.txt`, `sitemap.xml`, web app manifest, `humans.txt`, structured
@@ -30,6 +32,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `rel="me"` identity links in the document head, and the public email in the
   JSON-LD `Person` block.
 - The 404 page now follows the visitor's stored or system light/dark theme.
+- Feature requests can be opened with the dedicated issue template.
+- The sitemap now lists the English and French CV pages.
 
 ### Changed
 
@@ -40,6 +44,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `prefers-contrast: more` strengthens borders and muted text.
 - The asset check now also requires `CNAME`, `robots.txt`, `sitemap.xml` and
   `.well-known/security.txt` to exist, and `npm run check` runs the CV check.
+- `npm run check:audit` runs `npm audit`, and pull-request CI audits
+  dependencies.
+- The theme toggle exposes `aria-pressed`, and `<main>` is labeled for screen
+  readers.
 - CI now runs a production build in addition to the checks on pull requests.
 - The active featured screenshot follows keyboard focus, and profile links
   announce that they open in a new tab.
