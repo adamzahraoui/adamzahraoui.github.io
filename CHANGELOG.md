@@ -34,6 +34,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The 404 page now follows the visitor's stored or system light/dark theme.
 - Feature requests can be opened with the dedicated issue template.
 - The sitemap now lists the English and French CV pages.
+- `package.json` now declares search keywords.
+- `index.html` declares an `hreflang="fr"` alternate for the French CV.
+- Body text uses `text-wrap: pretty` for balanced wrapping.
+- More-repositories links are labeled with their project names.
+- The 404 page links to the site map.
+- Mailto links pre-fill a subject line.
+- The asset check also verifies the sitemap's URLs, and the sitemap carries
+  lastmod dates.
 
 ### Changed
 
