@@ -13,6 +13,15 @@
   "bugs": {
     "url": "https://github.com/adamzahraoui/adamzahraoui.github.io/issues"
   },
+  "keywords": [
+    "portfolio",
+    "developer",
+    "full-stack",
+    "devops",
+    "1337",
+    "um6p",
+    "morocco"
+  ],
   "engines": {
     "node": ">=22"
   },
