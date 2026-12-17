@@ -31,6 +31,17 @@ for (const file of sources) {
   }
 }
 
+// The sitemap lists pages that must exist on disk, so verify its URLs too.
+const sitemap = readFileSync(join(root, 'public', 'sitemap.xml'), 'utf8')
+for (const match of sitemap.matchAll(/<loc>(https?:\/\/[^<]+)<\/loc>/g)) {
+  const publicPath = match[1].replace(/^https?:\/\/[^/]+/, '').split(/[?#]/)[0]
+  if (publicPath.startsWith('/')) {
+    const origin = referenced.get(publicPath) ?? new Set()
+    origin.add('public/sitemap.xml')
+    referenced.set(publicPath, origin)
+  }
+}
+
 for (const publicPath of requiredPublicFiles) {
   if (!referenced.has(publicPath)) {
     referenced.set(publicPath, new Set(['required public file']))
