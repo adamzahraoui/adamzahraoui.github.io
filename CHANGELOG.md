@@ -45,6 +45,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The footer's "Back to top" link now has an accessible label.
+- The no-JavaScript fallback links to the site map.
+- The Open Graph image declares its secure URL.
 - Sections are now associated with their headings for screen readers, and
   decorative navigation icons are hidden from assistive technology.
 - The reveal-delay style is shared through a single `revealDelay` helper.
