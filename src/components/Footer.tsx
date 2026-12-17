@@ -33,6 +33,7 @@ export function Footer() {
           })}
           <a
             href="#top"
+            aria-label="Back to top"
             className="text-sm text-muted transition-colors hover:text-accent"
           >
             Back to top ↑
