@@ -64,7 +64,7 @@ export function Contact() {
   const { contact } = portfolio
   const email = contact.links
     .find((link) => link.href.startsWith('mailto:'))
-    ?.href.replace(/^mailto:/, '')
+    ?.href.replace(/^mailto:/, '').split('?')[0]
 
   return (
     <Section
