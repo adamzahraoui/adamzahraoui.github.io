@@ -96,6 +96,7 @@ body {
   background-color: var(--bg);
   color: var(--ink);
   caret-color: var(--accent);
+  text-wrap: pretty;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
