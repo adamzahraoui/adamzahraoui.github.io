@@ -133,6 +133,7 @@ export function Projects() {
                   href={repo.repoUrl}
                   target="_blank"
                   rel="noreferrer noopener"
+                  aria-label={`Open the ${repo.name} repository on GitHub`}
                   className="inline-flex flex-wrap items-baseline gap-1 text-ink transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
                   <span className="font-medium underline-offset-4 hover:underline">{repo.name}</span>
