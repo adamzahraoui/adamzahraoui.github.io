@@ -78,6 +78,7 @@ src/
 public/         CVs, images, icons and static SEO files
 scripts/        build-time checks and the GitHub snapshot refresh
 .github/        deploy, CI, Dependabot and PR/issue templates
+.github/ISSUE_TEMPLATE/  bug report and feature request forms
 CONTRIBUTING.md Contributor workflow and pull-request checklist
 CODE_OF_CONDUCT.md  Community expectations and enforcement
 SECURITY.md     Private vulnerability reporting policy
@@ -246,13 +247,14 @@ A few static files in `public/` sit alongside the React bundle:
 | File | Purpose |
 | --- | --- |
 | `robots.txt` | Allows crawling and points at the sitemap. |
-| `sitemap.xml` | Canonical URL for `https://adamzahraoui.me/`. |
+| `sitemap.xml` | Canonical URL for `https://adamzahraoui.me/`, with lastmod dates for the CV pages. |
 | `manifest.webmanifest` | Name, colours, locale and CV / Projects / Contact shortcuts. |
 | `404.html` | Branded fallback that GitHub Pages serves for unknown paths; it follows the visitor's light/dark preference. |
 
 `index.html` carries the canonical, Open Graph and Twitter tags, `robots` and
 `strict-origin-when-cross-origin` referrer metadata, `rel="me"` identity links,
-and a JSON-LD `Person` block (including the public contact email). Keep the
+an `hreflang="fr"` alternate for the French CV, and a JSON-LD `Person` block
+(including the public contact email). Keep the
 absolute URLs in `index.html`, `robots.txt` and `sitemap.xml` in sync if the
 custom domain ever changes.
 
