@@ -485,7 +485,7 @@ export const portfolio = {
       },
       {
         label: 'Email',
-        href: `mailto:${profile.blog}`,
+        href: `mailto:${profile.blog}?subject=Hello%20from%20your%20portfolio&body=Hello%20Adam%2C%0A%0AI%20found%20you%20through%20your%20portfolio%20and%20wanted%20to%20get%20in%20touch.`,
         description: 'Direct email — I read everything that lands here.',
       },
     ] satisfies SocialLink[],
