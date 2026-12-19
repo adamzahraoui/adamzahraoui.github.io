@@ -10,6 +10,7 @@
 :root {
   color-scheme: light;
   accent-color: var(--accent);
+  scrollbar-gutter: stable;
   --bg: #f4f6fb;
   --bg-elevated: #ffffff;
   --surface: #ffffff;
