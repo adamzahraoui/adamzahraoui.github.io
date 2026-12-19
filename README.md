@@ -305,6 +305,9 @@ To change the wording of a command's output, edit the relevant function in
 - The terminal input has a real `<label>`, its output is a `role="log"` /
   `aria-live="polite"` region, keyboard focus is never trapped (Tab only
   completes when a match exists), and the input is not autofocused on load.
+- Entrance-revealed sections are hidden from assistive technology until they
+  scroll into view, and lists / skill groups / education entries carry
+  accessible labels (key facts, coursework, learning goals).
 
 ## Browser support
 
