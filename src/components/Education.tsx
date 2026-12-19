@@ -57,7 +57,7 @@ export function Education() {
                 {education.goalsTitle}
               </h3>
             </div>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-5 space-y-3" aria-label="Learning goals">
               {education.goals.map((goal, index) => (
                 <li key={goal} className="flex items-baseline gap-3 text-sm text-ink">
                   <span className="font-mono text-xs text-accent">
