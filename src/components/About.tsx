@@ -30,7 +30,7 @@ export function About() {
         </Reveal>
 
         <Reveal delay={90}>
-          <dl className="overflow-hidden rounded-2xl border border-line bg-surface">
+          <dl className="overflow-hidden rounded-2xl border border-line bg-surface" aria-label="Key facts">
             {about.facts.map((fact, index) => (
               <div
                 key={fact.label}
