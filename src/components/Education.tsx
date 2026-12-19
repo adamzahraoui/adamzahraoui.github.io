@@ -32,7 +32,7 @@ export function Education() {
 
               <p className="mt-5 text-base font-medium text-ink">{entry.programme}</p>
 
-              <ul className="mt-4 space-y-3">
+              <ul className="mt-4 space-y-3" aria-label="Coursework">
                 {entry.details.map((detail) => (
                   <li key={detail} className="flex gap-2.5 text-sm leading-relaxed text-muted">
                     <span
