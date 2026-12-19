@@ -20,6 +20,7 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
       typeof IntersectionObserver === 'undefined'
     ) {
       el.dataset.visible = 'true'
+      el.setAttribute('aria-hidden', 'false')
       return
     }
 
@@ -28,6 +29,7 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             el.dataset.visible = 'true'
+            el.setAttribute('aria-hidden', 'false')
             observer.disconnect()
           }
         }
@@ -45,6 +47,7 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
       className={`reveal ${className}`}
       style={delay > 0 ? revealDelay(delay) : undefined}
       data-visible="false"
+      aria-hidden="true"
     >
       {children}
     </div>
