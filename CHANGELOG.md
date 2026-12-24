@@ -46,6 +46,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Unrevealed sections are hidden from assistive technology until they appear.
 - About, Education and contact lists expose accessible labels for screen readers.
 - `index.html` declares `format-detection="telephone=no"`.
+- `scroll-padding-top` keeps anchored sections visible under the fixed navigation.
+- Terminal quick commands and suggestions are exposed as labelled lists, and the
+  live region announces only additions.
+- About details, Hero tech-stack chips, Contact methods and skill groups carry
+  accessible labels for screen readers.
+- `favicon.svg` is required by the build-time asset check.
+- The 404 page links to the English and French CVs and marks GitHub as an
+  identity link.
 
 ### Changed
 
