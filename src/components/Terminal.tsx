@@ -295,11 +295,16 @@ export function Terminal() {
         />
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 border-t border-line px-4 py-3">
+      <div
+        className="flex flex-wrap items-center gap-2 border-t border-line px-4 py-3"
+        role="list"
+        aria-label="Quick commands"
+      >
         {terminal.quickCommands.map((command) => (
           <button
             key={command}
             type="button"
+            role="listitem"
             onClick={() => runAndFocus(command)}
             className="rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent"
           >
