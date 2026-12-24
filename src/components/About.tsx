@@ -19,7 +19,7 @@ export function About() {
             <h3 className="font-mono text-xs tracking-[0.18em] text-accent uppercase">
               {about.asideTitle}
             </h3>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-3 space-y-2" aria-label="About details">
               {about.aside.map((item) => (
                 <li key={item} className="text-sm leading-relaxed text-muted">
                   {item}
