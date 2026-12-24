@@ -74,7 +74,7 @@ export function Contact() {
       heading={contact.heading}
       intro={contact.intro}
     >
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-3" aria-label="Contact methods">
         {contact.links.map((link, index) => {
           const Icon = icons[link.label] ?? ArrowIcon
           const isExternal = !link.href.startsWith('mailto:')
