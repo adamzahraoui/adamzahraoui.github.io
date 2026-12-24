@@ -256,6 +256,7 @@ export function Terminal() {
         ref={outputRef}
         role="log"
         aria-live="polite"
+        aria-relevant="additions"
         aria-label={terminal.outputLabel}
         tabIndex={0}
         className="max-h-72 overflow-y-auto overflow-x-hidden bg-bg-elevated px-4 py-4 font-mono text-[13px] leading-relaxed whitespace-pre-wrap break-words text-ink outline-offset-[-2px] sm:max-h-80"
