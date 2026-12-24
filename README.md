@@ -249,6 +249,7 @@ A few static files in `public/` sit alongside the React bundle:
 | `robots.txt` | Allows crawling and points at the sitemap. |
 | `sitemap.xml` | Canonical URL for `https://adamzahraoui.me/`, with lastmod dates for the CV pages. |
 | `manifest.webmanifest` | Name, colours, locale and CV / Projects / Contact shortcuts. |
+| `favicon.svg` | Site icon, declared scalable and required by the asset check. |
 | `404.html` | Branded fallback that GitHub Pages serves for unknown paths; it follows the visitor's light/dark preference. |
 
 `index.html` carries the canonical, Open Graph and Twitter tags, `robots` and
