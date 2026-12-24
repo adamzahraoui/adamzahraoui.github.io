@@ -295,7 +295,8 @@ To change the wording of a command's output, edit the relevant function in
 
 - Semantic landmarks (`header`, `nav`, `main`, `section`, `footer`), a skip link,
   keyboard-operable navigation, visible focus outlines, and `aria-expanded` /
-  `Escape` handling on the mobile menu.
+  `Escape` handling on the mobile menu. Anchored sections get `scroll-padding-top`
+  so they aren't hidden behind the fixed navigation.
 - Persistent light/dark toggle (`localStorage`, defaults to the system preference,
   applied before first paint by an inline script in `index.html`, and keeps
   following system changes until the visitor picks a theme).
@@ -304,8 +305,9 @@ To change the wording of a command's output, edit the relevant function in
   the terminal body, links, hint and input in both themes. Visitors who request
   `prefers-contrast: more` get stronger borders and muted text automatically.
 - The terminal input has a real `<label>`, its output is a `role="log"` /
-  `aria-live="polite"` region, keyboard focus is never trapped (Tab only
-  completes when a match exists), and the input is not autofocused on load.
+  `aria-live="polite"` region (`aria-relevant="additions"`), keyboard focus is
+  never trapped (Tab only completes when a match exists), and the input is not
+  autofocused on load.
 - Entrance-revealed sections are hidden from assistive technology until they
   scroll into view, and lists / skill groups / education entries carry
   accessible labels (key facts, coursework, learning goals).
