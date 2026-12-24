@@ -34,6 +34,8 @@ workflow, [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for expectations, and
 
 - Node.js 22 or newer (declared in `engines` in `package.json`).
 - npm, with the committed lockfile (`npm ci` in CI).
+- Dependency advisories are audited with `npm run check:audit` (part of
+  `npm run check`) and on every pull request via CI.
 
 The build is fully static: `npm run build` type-checks the project and writes
 `dist/`. Pushes to `main` deploy that folder to GitHub Pages through
