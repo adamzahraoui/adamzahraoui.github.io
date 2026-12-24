@@ -258,9 +258,9 @@ an `hreflang="fr"` alternate for the French CV, and a JSON-LD `Person` block
 absolute URLs in `index.html`, `robots.txt` and `sitemap.xml` in sync if the
 custom domain ever changes.
 
-`npm run check:assets` also requires `CNAME`, `robots.txt`, `sitemap.xml` and
-`.well-known/security.txt` to be present, so a deploy cannot silently drop
-them.
+`npm run check:assets` also requires `CNAME`, `robots.txt`, `sitemap.xml`,
+`.well-known/security.txt` and `favicon.svg` to be present, so a deploy cannot
+silently drop them.
 
 ## The project terminal
 
