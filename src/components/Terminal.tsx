@@ -229,6 +229,7 @@ export function Terminal() {
           <button
             key={key}
             type="button"
+            role="listitem"
             onClick={() => runAndFocus(line.command)}
             className="rounded-md border border-line bg-surface px-2 py-1 text-left font-mono text-accent transition-colors hover:border-accent hover:bg-accent-soft"
           >
@@ -261,7 +262,12 @@ export function Terminal() {
       >
         {groupLines(lines).map((group, index) =>
           group[0].kind === 'suggestion' ? (
-            <div key={index} className="my-1 flex flex-wrap gap-2">
+            <div
+              key={index}
+              className="my-1 flex flex-wrap gap-2"
+              role="list"
+              aria-label="Suggestions"
+            >
               {group.map((line, inner) => renderLine(line, inner))}
             </div>
           ) : (
