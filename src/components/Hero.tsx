@@ -59,6 +59,7 @@ export function Hero() {
             <ul
               className="hero-in mt-7 flex flex-wrap gap-2"
               style={revealDelay(380)}
+              aria-label="Tech stack"
             >
               {hero.chips.map((chip) => (
                 <li
