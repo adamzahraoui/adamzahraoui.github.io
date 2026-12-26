@@ -1,0 +1,25 @@
+services:
+  portfolio:
+    build: .
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: 8787
+      TRUST_PROXY_HOPS: 1
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      CONTACT_FROM_EMAIL: ${CONTACT_FROM_EMAIL:-}
+      API_CORS_ORIGINS: ${API_CORS_ORIGINS:-}
+      API_ONLY: ${API_ONLY:-0}
+    restart: unless-stopped
+  nginx:
+    image: nginx:1.28-alpine
+    depends_on:
+      portfolio:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
