@@ -1,6 +1,6 @@
 /* TEAM */
 Name: Adam Zahraoui
-Role: Full Stack & DevOps Student
+Role: Full-Stack Developer & DevOps Enthusiast
 Location: Morocco
 Contact: adamzahraoui1337@gmail.com
 GitHub: https://github.com/adamzahraoui

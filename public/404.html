@@ -1,153 +1,17 @@
 <!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex" />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#070c17" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)" />
-    <title>Page not found — Adam Zahraoui</title>
-    <script>
-      ;(function () {
-        try {
-          var stored = localStorage.getItem('theme')
-          var theme =
-            stored === 'light' || stored === 'dark'
-              ? stored
-              : window.matchMedia('(prefers-color-scheme: light)').matches
-                ? 'light'
-                : 'dark'
-          document.documentElement.classList.toggle('dark', theme === 'dark')
-          document.documentElement.style.colorScheme = theme
-        } catch (e) {
-          document.documentElement.classList.add('dark')
-        }
-      })()
-    </script>
-    <style>
-      :root {
-        color-scheme: light;
-        --bg: #f4f6fb;
-        --surface: #ffffff;
-        --line: #d9dfeb;
-        --ink: #0c1424;
-        --muted: #54617a;
-        --accent: #1d4ed8;
-      }
-
-      .dark {
-        color-scheme: dark;
-        --bg: #070c17;
-        --surface: #0d1526;
-        --line: rgba(94, 132, 196, 0.22);
-        --ink: #e7edf9;
-        --muted: #9aa9c4;
-        --accent: #5b96ff;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        padding: 2rem;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-      }
-
-      main {
-        width: 100%;
-        max-width: 32rem;
-        padding: 2.5rem;
-        border: 1px solid var(--line);
-        border-radius: 1rem;
-        background: var(--surface);
-        text-align: center;
-      }
-
-      .code {
-        margin: 0;
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 0.75rem;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--accent);
-      }
-
-      h1 {
-        margin: 1rem 0 0;
-        font-size: 1.75rem;
-        letter-spacing: -0.02em;
-      }
-
-      p {
-        margin: 0.75rem 0 0;
-        color: var(--muted);
-        line-height: 1.6;
-      }
-
-      .button {
-        display: inline-block;
-        margin-top: 1.75rem;
-        padding: 0.75rem 1.25rem;
-        border-radius: 0.5rem;
-        background: var(--accent);
-        color: #fff;
-        font-size: 0.875rem;
-        font-weight: 500;
-        text-decoration: none;
-      }
-
-      .button:hover {
-        filter: brightness(1.1);
-      }
-
-      .button:focus-visible,
-      .inline-link:focus-visible {
-        outline: 2px solid var(--ink);
-        outline-offset: 3px;
-      }
-
-      .hint {
-        font-size: 0.8125rem;
-      }
-
-      .inline-link {
-        color: var(--accent);
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-
-      .inline-link:hover {
-        color: var(--ink);
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <p class="code">404 — not found</p>
-      <h1>This page doesn't exist</h1>
-      <p>The link may be out of date, or the page may have moved. The portfolio lives on the home page.</p>
-      <a class="button" href="/">Back to the portfolio</a>
-      <p class="hint">
-        Or find me on
-        <a class="inline-link" href="https://github.com/adamzahraoui" rel="me">GitHub</a>.
-      </p>
-      <p class="hint">
-        Or browse the <a class="inline-link" href="/sitemap.xml">site map</a>.
-      </p>
-      <p class="hint">
-        Or read the
-        <a class="inline-link" href="/cv/adam-zahraoui-cv.html">CV (English)</a>
-        or the
-        <a class="inline-link" href="/cv/adam-zahraoui-cv-fr.html">CV (Français)</a>.
-      </p>
-    </main>
-  </body>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#03060d">
+  <link rel="icon" href="/favicon.svg">
+  <title>Page not found · AKIRA</title>
+  <style>
+    :root{color-scheme:dark} body{margin:0;background:#03060d;color:#f0f7ff;font:1rem/1.5 system-ui,sans-serif;min-height:100dvh;display:grid;place-items:center}main{width:min(86%,720px)} img{width:42px} small,a{color:#70cfff}h1{font-size:clamp(2.5rem,8vw,6rem);letter-spacing:-.07em;line-height:1;margin:12px 0 23px}a:focus-visible{outline:2px solid #70cfff;outline-offset:5px}
+  </style>
+</head>
+<body>
+  <main><img src="/favicon.svg" alt="AKIRA"><p><small>404</small></p><h1>Page not found.</h1><p>Cette page est introuvable.</p><a href="/">Back to portfolio · Retour au portfolio</a></main>
+</body>
 </html>
