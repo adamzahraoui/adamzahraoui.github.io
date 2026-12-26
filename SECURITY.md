@@ -2,19 +2,13 @@
 
 ## Reporting a vulnerability
 
-Please do not open a public issue for security problems. Report them privately
-to Adam Zahraoui:
+Report security issues privately to Adam Zahraoui. Include the affected page or file, your reproduction steps and the impact you observed.
 
-- Email: adamzahraoui1337@gmail.com
-- Or open a private security advisory on GitHub:
-  <https://github.com/adamzahraoui/adamzahraoui.github.io/security/advisories/new>
+- Email [adamzahraoui1337@gmail.com](mailto:adamzahraoui1337@gmail.com)
+- [Open a private GitHub security advisory](https://github.com/adamzahraoui/adamzahraoui.github.io/security/advisories/new)
 
-Include the affected page or file, steps to reproduce, and the impact you
-observed. Reports are read on a best-effort basis alongside coursework.
+## Scope
 
-## Scope notes
+The full deployment includes an Express API for chat, contact and public GitHub activity. The GitHub Pages build uses local assistant answers, a checked-in public GitHub snapshot and email drafts. API credentials belong in server-side environment variables.
 
-This is a static site: there is no backend, no user accounts, and no form
-that submits personal data. The only third-party script loaded in production
-is Google Analytics (gtag.js), gated to the production hostnames in
-`src/lib/analytics.ts`, with analytics consent defaults set to denied.
+The portfolio keeps chats in page memory. When AI is enabled, the server sends the chat context to the configured model provider. When email delivery is enabled, the contact API forwards the submitted form to the configured mail service. The application has no user accounts or persistent conversation database.
