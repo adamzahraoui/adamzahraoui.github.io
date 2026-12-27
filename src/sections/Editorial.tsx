@@ -33,6 +33,19 @@ export function useReveals() {
             },
           )
         })
+        gsap.utils.toArray<HTMLElement>('[data-project-preview]').forEach((node) => {
+          gsap.fromTo(
+            node,
+            { clipPath: 'inset(0 8% 0 0)' },
+            {
+              clipPath: 'inset(0)',
+              duration: 0.92,
+              ease: 'power3.out',
+              clearProps: 'clipPath',
+              scrollTrigger: { trigger: node, start: 'top 83%', once: true },
+            },
+          )
+        })
         const line = ref.current?.querySelector('.timeline-line')
         if (line)
           gsap.fromTo(
@@ -127,7 +140,7 @@ export function Work() {
         <Out href={profile.github}>{t('More on GitHub')}</Out>
       </div>
       <article className="work-lead" data-reveal>
-        <div className="lead-visual">
+        <div className="lead-visual" data-project-preview="">
           <Link to={'/projects/' + lead.id} className="lead-shot" data-cursor={t('View')}>
             <motion.div
               className="lead-shot-image"
@@ -180,11 +193,16 @@ export function Work() {
       <div className="project-grid">
         {rest.map((project, index) => (
           <article
-            className={'project-card' + (index === 0 ? ' project-card-wide' : '')}
+            className={
+              'project-card ' +
+              (project.shots ? 'project-screen' : 'project-system') +
+              (index === 0 ? ' project-card-wide' : '')
+            }
+            data-project={project.id}
             key={project.id}
             data-reveal
           >
-            <div className="project-card-media">
+            <div className="project-card-media" data-project-preview={project.shots ? '' : undefined}>
               <Link to={'/projects/' + project.id} className="project-card-visual" data-cursor={t('View')}>
                 <span className="project-card-index mono">
                   0{index + 2} <i>/</i> {local(project.type, lang)}
