@@ -128,7 +128,10 @@ test('assistant guides the visitor to the verified DevOps graph', async ({ page 
   )
   await field.fill("Explain Adam's frontend experience.")
   await field.press('Enter')
-  await page.locator('#assistant').getByRole('link', { name: 'Skills', exact: true }).last().click()
+  const frontendReply = page.getByRole('log').locator('.chat-bubble.bot').filter({
+    hasText: 'I build interfaces with React and TypeScript.',
+  })
+  await frontendReply.getByRole('link', { name: 'Skills', exact: true }).click()
   await expect(
     page.locator('#skills').getByRole('button', { name: 'Frontend', exact: true }),
   ).toHaveAttribute('aria-pressed', 'true')
