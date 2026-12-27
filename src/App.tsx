@@ -52,7 +52,7 @@ function NavigationEffects() {
       .querySelector('meta[property="og:image:alt"]')
       ?.setAttribute(
         'content',
-        project ? project.name : 'AKIRA wordmark and blue contour portrait of Adam Zahraoui',
+        project ? project.name : 'AKIRA wordmark and monochrome portrait of Adam Zahraoui',
       )
     for (const [name, value] of Object.entries({ title, description: summary, image }))
       document.querySelector('meta[name="twitter:' + name + '"]')?.setAttribute('content', value)

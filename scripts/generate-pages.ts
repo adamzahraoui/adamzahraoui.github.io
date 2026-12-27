@@ -36,7 +36,7 @@ function render(project: Project | null) {
     'og:description': description,
     'og:url': url,
     'og:image': image,
-    'og:image:alt': project ? project.name : 'AKIRA wordmark and blue contour portrait of Adam Zahraoui',
+    'og:image:alt': project ? project.name : 'AKIRA wordmark and monochrome portrait of Adam Zahraoui',
     'twitter:title': title,
     'twitter:description': description,
     'twitter:image': image,
@@ -46,7 +46,7 @@ function render(project: Project | null) {
       new RegExp(`(<meta (?:property|name)="${name}" content=")[^"]*`),
       (_match, start: string) => start + escape(content),
     )
-  if (project) page = page.replace(/^.*rel="preload".*akira-contours.*\n/m, '')
+  if (project) page = page.replace(/^.*rel="preload".*hero-portrait.*\n/m, '')
   return page
     .replace(/(<link rel="canonical" href=")[^"]*/, (_match, start: string) => start + url)
     .replace(

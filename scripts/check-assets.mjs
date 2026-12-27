@@ -15,13 +15,20 @@ const sources = [
   'src/data/portfolio.ts',
   'src/sections/Editorial.tsx',
   'src/sections/Hero.tsx',
-  'src/experiences/Portrait.tsx',
+  'src/features/HeroPortrait.tsx',
+  'src/index.css',
   'index.html',
 ]
-const requiredPublicFiles = ['/CNAME', '/.well-known/security.txt', '/robots.txt', '/sitemap.xml', '/favicon.svg', '/images/akira-social.jpg']
+const requiredPublicFiles = [
+  '/CNAME',
+  '/.well-known/security.txt',
+  '/robots.txt',
+  '/sitemap.xml',
+  '/favicon.svg',
+  '/images/akira-social.jpg',
+]
 
-const ASSET_PATTERN =
-  /(?<![.\w])\/[^\s'",<>]+\.(?:png|jpe?g|webp|svg|pdf|html|json|txt|xml|webmanifest)/gi
+const ASSET_PATTERN = /(?<![.\w])\/[^\s'",<>]+\.(?:png|jpe?g|webp|svg|pdf|html|json|txt|xml|webmanifest)/gi
 
 const referenced = new Map()
 

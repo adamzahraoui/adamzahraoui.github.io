@@ -48,7 +48,7 @@ Express validates request bodies, limits chat and contact traffic per IP, and bo
 - Edit profile details, skills, projects, images, links and milestones in [src/data/portfolio.ts](src/data/portfolio.ts). Each project generates a direct route, sharing metadata and a sitemap entry during the build.
 - Edit interface translations in [src/locales/messages.ts](src/locales/messages.ts) and local assistant responses in [src/data/knowledge.ts](src/data/knowledge.ts).
 - Keep the CV PDFs and printable HTML editions together in [public/cv](public/cv). The checked-in PDFs were printed from the corresponding A4 HTML files.
-- The contour portrait comes from the [source headshot](assets/portrait-source.png). [scripts/generate-portrait.py](scripts/generate-portrait.py) generates the WebP portrait, mobile variant, depth map and vector fallback using Pillow, NumPy and OpenCV. The frontend layers sparse WebGL points over the static contour image. Touch and reduced-motion layouts use the static portrait.
+- The hero uses the [original headshot](assets/portrait-source.png) with a browser-rendered monochrome grade, silhouette matte and pointer-driven light. Run `node scripts/generate-portrait.mjs` with ImageMagick installed to regenerate the responsive WebP files and the matte.
 - TalentFit’s landing and sign-in images come from the public team repository. The landing page labels its own illustrative dashboard. The existing Zahraoui Cover staging captures use fictitious records. The Akidoro capture is from the live app. Diagrams identify the systems projects.
 - Update `profile.origin`, the canonical defaults in `index.html`, `public/robots.txt` and the CNAME when changing domains.
 

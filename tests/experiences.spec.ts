@@ -2,27 +2,33 @@ import { test, expect } from '@playwright/test'
 
 test.use({ launchOptions: { args: ['--enable-unsafe-swiftshader'] } })
 
-test('normal motion portrait and orbit recover to their accessible fallbacks on context loss', async ({
-  page,
-}) => {
+test('photographic portrait uses cursor lighting and resets when the pointer leaves', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.addInitScript(() => sessionStorage.setItem('akira-intro', '1'))
   await page.goto('/')
-  const portrait = page.locator('.portrait-stage')
-  await portrait.hover()
-  const canvas = portrait.locator('canvas')
-  await expect(canvas).toBeVisible()
-  expect(
-    await canvas.evaluate((element) => Boolean((element as HTMLCanvasElement).getContext('webgl2'))),
-  ).toBe(true)
-  await canvas.evaluate((element) => {
-    const context = (element as HTMLCanvasElement).getContext('webgl2')
-    const loss = context?.getExtension('WEBGL_lose_context')
-    if (!loss) throw new Error('Context loss extension unavailable in test Chromium')
-    loss.loseContext()
-  })
-  await expect(canvas).toHaveCount(0)
-  await expect(portrait.locator('img')).toBeVisible()
+  const stage = page.locator('.portrait-stage')
+  const photo = stage.getByRole('img', { name: 'Portrait of Adam Zahraoui' })
+  await expect(photo).toBeVisible()
+  await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+  const bounds = (await stage.boundingBox())!
+  await page.mouse.move(bounds.x + bounds.width * 0.7, bounds.y + bounds.height * 0.3)
+  await expect
+    .poll(() => stage.evaluate((element) => element.style.getPropertyValue('--portrait-x')))
+    .not.toBe('')
+  await expect(stage.locator('canvas')).toHaveCount(0)
+  await page.mouse.move(1, 1)
+  await expect
+    .poll(() => stage.evaluate((element) => element.style.getPropertyValue('--portrait-x')))
+    .toBe('')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(stage.locator('.portrait-reveal')).toHaveCSS('animation-name', 'none')
+  await expect(stage.locator('.portrait-figure')).toHaveCSS('transform', 'none')
+})
+
+test('normal motion technical orbit retains its accessible fallback on context loss', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.addInitScript(() => sessionStorage.setItem('akira-intro', '1'))
+  await page.goto('/')
   const skills = page.locator('#skills')
   await skills.scrollIntoViewIfNeeded()
   const orbit = skills.locator('canvas')

@@ -45,4 +45,4 @@ I re-read the original About and Knowledge Sharing implementation on `main`. The
 | Tablet, 768 × 1024 | [Baseline](artifacts/preview/audit/before-tablet-full.jpg) | [Final](artifacts/preview/audit/after-tablet-full.jpg) |
 | Mobile, 390 × 844 | [Baseline](artifacts/preview/audit/before-mobile-full.jpg) | [Final](artifacts/preview/audit/after-mobile-full.jpg) |
 
-The portrait remains a relief based on the existing contour and depth assets. The verification report records the browser runs, performance measurements and remaining test limits. [TEST_REPORT.md](TEST_REPORT.md)
+These December 26 captures document the portrait relief from that audit. The verification report records the browser runs, performance measurements and remaining test limits for that version. [TEST_REPORT.md](TEST_REPORT.md)
