@@ -2,8 +2,7 @@
 /**
  * Fails the build when a local asset referenced by the content is missing.
  *
- * It scans `src/data/portfolio.ts` (the single source of visitor-facing copy)
- * and `index.html` for paths that point under `public/`, then checks that each
+ * It scans content, image-bearing components, and `index.html` for paths that point under `public/`, then checks that each
  * file exists. Absolute URLs are stripped first, so production origins such as
  * `https://adamzahraoui.me/images/...` are not mistaken for local paths.
  */
@@ -12,11 +11,24 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const sources = ['src/data/portfolio.ts', 'index.html']
-const requiredPublicFiles = ['/CNAME', '/.well-known/security.txt', '/robots.txt', '/sitemap.xml', '/favicon.svg']
+const sources = [
+  'src/data/portfolio.ts',
+  'src/sections/Editorial.tsx',
+  'src/sections/Hero.tsx',
+  'src/features/HeroPortrait.tsx',
+  'src/index.css',
+  'index.html',
+]
+const requiredPublicFiles = [
+  '/CNAME',
+  '/.well-known/security.txt',
+  '/robots.txt',
+  '/sitemap.xml',
+  '/favicon.svg',
+  '/images/akira-social.jpg',
+]
 
-const ASSET_PATTERN =
-  /(?<![.\w])\/[^\s'",<>]+\.(?:png|jpe?g|webp|svg|pdf|html|json|txt|xml|webmanifest)/gi
+const ASSET_PATTERN = /(?<![.\w])\/[^\s'",<>]+\.(?:png|jpe?g|webp|svg|pdf|html|json|txt|xml|webmanifest)/gi
 
 const referenced = new Map()
 

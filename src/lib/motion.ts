@@ -1,9 +1,15 @@
-import type { CSSProperties } from 'react'
-
-/**
- * Returns the inline style used to stagger an entrance animation.
- * Shared by `Reveal` and the hero so the custom property is written once.
- */
-export function revealDelay(delayMs: number): CSSProperties {
-  return { '--reveal-delay': `${delayMs}ms` } as CSSProperties
+import { useEffect, useState } from 'react'
+export function useMedia(query: string) {
+  const [matches, setMatches] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia(query).matches,
+  )
+  useEffect(() => {
+    const media = window.matchMedia(query)
+    const update = () => setMatches(media.matches)
+    update()
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [query])
+  return matches
 }
+export const useReduced = () => useMedia('(prefers-reduced-motion: reduce)')

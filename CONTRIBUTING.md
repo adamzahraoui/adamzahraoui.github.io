@@ -1,41 +1,26 @@
 # Contributing
 
-This repository is a personal portfolio. Small fixes (typos, broken links,
-accessibility tweaks, dependency updates) are welcome; larger changes are
-best discussed in an issue first so the content stays accurate.
+Small fixes to links, accessibility, content and dependencies are welcome. Discuss larger changes in an issue so the portfolio keeps a consistent scope and voice.
 
 ## Getting started
 
-```bash
-nvm use            # reads .nvmrc (Node 22); or just use Node 22+
-npm ci             # install from the committed lockfile
-npm run dev        # local dev server with HMR
+```sh
+nvm use
+npm ci
+npx playwright install chromium
+npm run dev
 ```
 
-## Before opening a pull request
+## Verification
 
-```bash
-npm run check      # lint + type check + asset and CV checks
-npm run build      # full production build (also repeats the build-time checks)
+```sh
+npm run check
+npm run build
+npm test
 ```
 
-Both must pass. Pull requests run the same check and a production build in CI.
+CI runs the same checks and Chromium suite. The local development server starts Vite and Express together. See [README.md](README.md) for provider configuration and production testing.
 
-## Editing content
+Edit profile, skills, case studies and milestones in [src/data/portfolio.ts](src/data/portfolio.ts). Edit translated interface copy in [src/locales/messages.ts](src/locales/messages.ts). Keep local assistant responses consistent with verified public content. Store images and CV files under `public/` and verify portfolio links against the actual repositories.
 
-- Visitor-facing copy lives in [`src/data/portfolio.ts`](src/data/portfolio.ts).
-  Do not hard-code new text in components.
-- Terminal wording lives in [`src/lib/terminal.ts`](src/lib/terminal.ts).
-- Images and CV files go under `public/`; never invent a URL — a project card
-  only links somewhere when its repository is public.
-- After editing content, run `npm run check` (or at least `npm run check:assets`
-  and `npm run check:cv`) to confirm every referenced local file exists.
-
-## Ground rules
-
-- Keep the facts verifiable from the public GitHub profile and repositories;
-  do not add employers, dates, awards or statistics that are not in those
-  sources (see "Content provenance" in the README).
-- Keep changes small and focused, with a clear commit message.
-- Preserve accessibility: semantic landmarks, visible focus, keyboard
-  support, and `prefers-reduced-motion` behaviour.
+Preserve semantic landmarks, keyboard navigation, visible focus and reduced-motion support.

@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: akira-portfolio
+    runtime: docker
+    plan: free
+    autoDeployTrigger: "off"
+    healthCheckPath: /api/status
+    envVars:
+      - key: API_HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 8787
+      - key: TRUST_PROXY_HOPS
+        value: 1
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: CONTACT_FROM_EMAIL
+        sync: false
+      - key: API_CORS_ORIGINS
+        sync: false
+      - key: API_ONLY
+        value: "0"

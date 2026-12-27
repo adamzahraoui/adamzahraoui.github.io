@@ -1,0 +1,11 @@
+import eslint from '@eslint/js'
+import tseslint from 'typescript-eslint'
+import hooks from 'eslint-plugin-react-hooks'
+
+export default tseslint.config(
+  { ignores:['dist/**','dist-ssr/**','node_modules/**','playwright-report/**','test-results/**','artifacts/**'] },
+  eslint.configs.recommended,
+  ...tseslint.configs.recommended,
+  { files:['src/**/*.{ts,tsx}'],plugins:{'react-hooks':hooks},rules:{'react-hooks/rules-of-hooks':'error','react-hooks/exhaustive-deps':'warn'} },
+  { files:['**/*.{mjs,js}'],languageOptions:{globals:{console:'readonly',process:'readonly',Buffer:'readonly',URL:'readonly',fetch:'readonly',setTimeout:'readonly',window:'readonly',document:'readonly',AbortSignal:'readonly'} } },
+)

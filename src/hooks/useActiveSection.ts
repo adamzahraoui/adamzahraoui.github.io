@@ -1,29 +1,38 @@
 import { useEffect, useState } from 'react'
 
-/** Returns the hash of the section currently in view, e.g. '#projects'. */
-export function useActiveSection(hashes: string[]) {
+export function useActiveSection(hashes: string[], path: string) {
   const [active, setActive] = useState<string | null>(null)
-
   useEffect(() => {
-    const elements = hashes
-      .map((hash) => document.getElementById(hash.slice(1)))
-      .filter((el): el is HTMLElement => el !== null)
-
-    if (elements.length === 0 || typeof IntersectionObserver === 'undefined') return
-
+    if (path !== '/') return
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        if (visible) setActive(`#${visible.target.id}`)
+        const visible = entries.find((entry) => entry.isIntersecting)
+        if (visible) setActive('#' + visible.target.id)
+        else
+          setActive((previous) =>
+            entries.some((entry) => '#' + entry.target.id === previous) ? null : previous,
+          )
       },
-      { rootMargin: '-45% 0px -45% 0px', threshold: [0, 0.25, 0.5, 1] },
+      { rootMargin: '-32% 0px -61% 0px' },
     )
-
-    elements.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [hashes])
-
+    const observed = new Set<HTMLElement>()
+    function connect() {
+      for (const hash of hashes) {
+        const section = document.getElementById(hash.slice(1))
+        if (section && !observed.has(section)) {
+          observed.add(section)
+          observer.observe(section)
+        }
+      }
+      if (observed.size === hashes.length) changes.disconnect()
+    }
+    const changes = new MutationObserver(connect)
+    changes.observe(document.getElementById('main')!, { childList: true, subtree: true })
+    connect()
+    return () => {
+      changes.disconnect()
+      observer.disconnect()
+    }
+  }, [hashes, path])
   return active
 }

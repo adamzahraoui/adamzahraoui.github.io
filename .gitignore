@@ -31,3 +31,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Browser reports
+playwright-report/
+test-results/
+artifacts/audits/
+artifacts/preview/
