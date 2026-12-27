@@ -138,8 +138,10 @@ test('contact validates, copies email and opens an email draft', async ({ page, 
   await page.route('**/api/status', (route) =>
     route.fulfill({ json: { assistant: 'local', contact: 'mailto' } }),
   )
-  await page.goto('/#contact')
-  await page.getByRole('button', { name: 'Copy email' }).click()
+  await page.goto('/')
+  const copyEmail = page.getByRole('button', { name: 'Copy email' })
+  await copyEmail.scrollIntoViewIfNeeded()
+  await copyEmail.click()
   await expect(page.getByText('Email copied')).toBeVisible()
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('adamzahraoui1337@gmail.com')
   const contact = page.locator('#contact')
