@@ -1,5 +1,13 @@
 // UI messages. The English keys are also the default copy.
 export const messages = {
+  'BEYOND THE INTERFACE': 'AU-DELÀ DE L’INTERFACE',
+  Idle: 'Au repos',
+  'Input active': 'Saisie active',
+  Processing: 'Traitement en cours',
+  Responding: 'Réponse en cours',
+  'Phase field shifted.': 'Champ de phase modifié.',
+  'The field has another phase.': 'Le champ a une autre phase.',
+
   'Audience in front of the presentation slides': 'Public devant les diapositives de la présentation',
   'AI response': 'Réponse de l’IA',
   'Local answer': 'Réponse locale',

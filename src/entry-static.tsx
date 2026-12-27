@@ -13,7 +13,15 @@ export function renderPreview(project?: Project) {
       <StaticRouter location={route}>
         <LocaleProvider>
           <Header preview terminal={() => {}} />
-          <main>{project ? <ProjectPage project={project} preview /> : <Hero />}</main>
+          <main>
+            {project ? (
+              <ProjectPage project={project} preview />
+            ) : (
+              <div className="v3-experience">
+                <Hero />
+              </div>
+            )}
+          </main>
         </LocaleProvider>
       </StaticRouter>
     </div>,

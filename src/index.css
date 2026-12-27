@@ -776,7 +776,6 @@ main:focus {
   background: radial-gradient(ellipse, #0b4b8733, transparent 68%);
   filter: blur(18px);
 }
-.orbit-canvas,
 .orbit-rings {
   position: absolute;
   inset: 0;

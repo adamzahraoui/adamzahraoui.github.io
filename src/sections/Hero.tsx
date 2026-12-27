@@ -7,6 +7,7 @@ import { useReduced } from '../lib/motion'
 import { Label } from '../components/Identity'
 
 import { HeroPortrait } from '../features/HeroPortrait'
+import { Aperture } from '../components/FieldArtwork'
 
 export function Hero() {
   const { t, lang } = useLocale()
@@ -48,9 +49,7 @@ export function Hero() {
     <section className="hero" ref={ref} id="home">
       <div className="hero-grid frame">
         <div className="hero-copy">
-          <Label>
-            {t('DIGITAL IDENTITY')} <i>/</i> 2026
-          </Label>
+          <Label>{t('BEYOND THE INTERFACE')}</Label>
           <p className="hero-name">
             {t('Hello, I’m')} <strong>{profile.name}</strong>
           </p>
@@ -80,7 +79,10 @@ export function Hero() {
             {t('Ask AKIRA')} <ArrowUpRight size={13} />
           </Link>
         </div>
-        <HeroPortrait />
+        <div className="hero-art">
+          <Aperture />
+          <HeroPortrait />
+        </div>
       </div>
       <div className="hero-meta frame mono">
         <span>

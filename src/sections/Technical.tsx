@@ -11,27 +11,43 @@ import {
   RotateCw,
   Terminal as TerminalIcon,
 } from 'lucide-react'
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Mark, Label } from '../components/Identity'
 import { local, projects, skills, technologyNotes } from '../data/portfolio'
 import { useLocale } from '../locales/useLocale'
-import { useMedia, useReduced } from '../lib/motion'
+import { useReduced } from '../lib/motion'
 import { techIcons } from '../data/techIcons'
+import { useFieldSignals } from '../experiences/field-state'
 
 const icons = [Code2, Network, Database, TerminalIcon, Box, Layers]
-const Orbit = lazy(() => import('../experiences/Orbit'))
+
+const links = skills.flatMap((source, a) =>
+  skills.flatMap((target, b) =>
+    b > a &&
+    projects.some(
+      (project) =>
+        source.items.some((item) => project.tech.includes(item)) &&
+        target.items.some((item) => project.tech.includes(item)),
+    )
+      ? [[a, b]]
+      : [],
+  ),
+)
 export default function Technical() {
   const { lang, t } = useLocale()
   const [selected, setSelected] = useState(0)
   const [tech, setTech] = useState('')
   const [mode, setMode] = useState<'orbit' | 'list'>('orbit')
-  const [near, setNear] = useState(false)
   const [angle, setAngle] = useState(0)
-  const frame = useRef<HTMLDivElement>(null)
   const reduced = useReduced()
-  const desktop = useMedia('(min-width: 850px) and (pointer: fine)')
+  const signals = useFieldSignals()
+  const location = useLocation()
+  const nodes = skills.map((_, index) => {
+    const phase = (index * Math.PI) / 3 - Math.PI / 2 + (angle * Math.PI) / 15
+    return { x: 50 + Math.cos(phase) * 32, y: 50 + Math.sin(phase) * 33, depth: Math.cos(phase + 0.64) }
+  })
   const group = skills[selected]
   function uses(techName: string, technologies: string[]) {
     if (['HTML5', 'CSS3', 'JavaScript'].includes(techName)) return technologies.includes('React')
@@ -42,11 +58,18 @@ export default function Technical() {
     tech ? uses(tech, project.tech) : group.items.some((item) => uses(item, project.tech)),
   )
   useEffect(() => {
-    if (!frame.current || mode !== 'orbit') return
-    const observer = new IntersectionObserver(([entry]) => setNear(entry.isIntersecting))
-    observer.observe(frame.current)
-    return () => observer.disconnect()
-  }, [mode])
+    if (!signals) return
+    signals.current.category = selected
+    signals.current.angle = angle
+    signals.current.list = mode === 'list'
+  }, [signals, selected, angle, mode])
+  useEffect(() => {
+    const index = skills.findIndex((item) => item.id === location.state?.skill)
+    if (location.hash === '#skills' && index >= 0) {
+      setSelected(index)
+      setTech('')
+    }
+  }, [location])
   function select(index: number) {
     setSelected(index)
     setTech('')
@@ -73,13 +96,27 @@ export default function Technical() {
       </div>
       <div className="technical" data-reveal>
         {mode === 'orbit' && (
-          <div ref={frame} className="orbit" aria-label={t('Technology categories')}>
-            {desktop && near && !reduced && 'WebGL2RenderingContext' in window && (
-              <Suspense fallback={null}>
-                <Orbit selected={selected} angle={angle} />
-              </Suspense>
-            )}
+          <div className="orbit" aria-label={t('Technology categories')}>
             <div className="orbit-rings" aria-hidden="true" style={{ rotate: (angle % 12) * 12 + 'deg' }} />
+            <svg
+              className="knowledge-edges"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              fill="none"
+              aria-hidden="true"
+            >
+              {links.map(([a, b]) => (
+                <line
+                  key={a + '-' + b}
+                  x1={nodes[a].x}
+                  y1={nodes[a].y}
+                  x2={nodes[b].x}
+                  y2={nodes[b].y}
+                  data-highlight={a === selected || b === selected}
+                  vectorEffect="non-scaling-stroke"
+                />
+              ))}
+            </svg>
             <div className="orbit-core">
               <Mark size={43} />
             </div>
@@ -88,7 +125,13 @@ export default function Technical() {
               return (
                 <button
                   key={item.id}
-                  style={{ '--orbit-index': index } as React.CSSProperties}
+                  style={
+                    {
+                      '--node-x': nodes[index].x + '%',
+                      '--node-y': nodes[index].y + '%',
+                      '--node-scale': 1 + nodes[index].depth * 0.07,
+                    } as React.CSSProperties
+                  }
                   className="orbit-node"
                   aria-pressed={selected === index}
                   onClick={() => select(index)}
