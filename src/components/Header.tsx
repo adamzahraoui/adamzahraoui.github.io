@@ -13,6 +13,26 @@ export function Header({ terminal, preview = false }: { terminal: () => void; pr
   const active = useActiveSection(sections, pathname)
   const dialog = useRef<HTMLDialogElement>(null)
   const menu = useRef<HTMLButtonElement>(null)
+  const header = useRef<HTMLElement>(null)
+  useEffect(() => {
+    let frame = 0
+    const paint = () => {
+      frame = 0
+      const length = document.documentElement.scrollHeight - innerHeight
+      header.current?.style.setProperty('--read-progress', String(length > 0 ? scrollY / length : 0))
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(paint)
+    }
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    schedule()
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
   useEffect(() => {
     const media = window.matchMedia('(min-width: 1024px)')
     const close = () => {
@@ -46,7 +66,7 @@ export function Header({ terminal, preview = false }: { terminal: () => void; pr
     </button>
   )
   return (
-    <header className="header">
+    <header className="header" ref={header}>
       <div className="header-inner frame">
         <Brand />
         <nav className="desktop-nav" aria-label={t('Main navigation')}>

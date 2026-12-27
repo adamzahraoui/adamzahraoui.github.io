@@ -9,6 +9,7 @@ export const terminalCommands = [
   'help',
   'whoami',
   'about',
+  'open',
   'skills',
   'projects',
   'education',
@@ -22,6 +23,7 @@ export const terminalCommands = [
   'theme',
   'exit',
 ]
+const destinations = ['about', 'skills', 'work', 'journey', 'assistant', 'github', 'contact']
 type Entry = { command: string; output: string; links?: { label: string; href: string }[] }
 export default function Terminal({ close }: { close: () => void }) {
   const { lang, t } = useLocale()
@@ -42,6 +44,12 @@ export default function Terminal({ close }: { close: () => void }) {
     setValue('')
     let entry: Entry = { command, output: '' }
     switch (command) {
+      case 'phase': {
+        const root = document.documentElement
+        root.dataset.phaseField = root.dataset.phaseField === 'ion' ? 'default' : 'ion'
+        entry.output = t('Phase field shifted.')
+        break
+      }
       case 'exit':
         close()
         return
@@ -49,7 +57,15 @@ export default function Terminal({ close }: { close: () => void }) {
         setEntries([])
         return
       case 'help':
-        entry.output = terminalCommands.join('  ') + '\n' + t('Try projects talentfit to open a case study.')
+        entry.output =
+          terminalCommands.join('  ') +
+          '\n' +
+          t('Try projects talentfit to open a case study.') +
+          '\n' +
+          t('The field has another phase.')
+        break
+      case 'open':
+        entry.output = destinations.map((destination) => 'open ' + destination).join('\n')
         break
       case 'whoami':
         entry.output = [
@@ -103,6 +119,12 @@ export default function Terminal({ close }: { close: () => void }) {
         break
       }
       default: {
+        const destination = command.startsWith('open ') ? command.slice(5).trim() : ''
+        if (destinations.includes(destination)) {
+          close()
+          void navigate('/#' + destination)
+          return
+        }
         const slug = command.startsWith('projects ') ? command.slice(9).trim() : ''
         if (projects.some((project) => project.id === slug)) {
           close()
