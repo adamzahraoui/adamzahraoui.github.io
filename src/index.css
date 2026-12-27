@@ -1371,52 +1371,6 @@ main:focus {
 .assistant-skeleton {
   min-height: 570px;
 }
-.assistant-orb {
-  width: clamp(130px, 16vw, 220px);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  color: var(--soft);
-  margin-top: 25px;
-  isolation: isolate;
-  position: relative;
-}
-.assistant-orb div {
-  position: absolute;
-  inset: 6%;
-  border: 1px solid #55a9de68;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 42% 37%, #1477bb54, transparent 56%),
-    radial-gradient(circle, #071c31, #06101b 72%);
-  box-shadow:
-    0 0 42px #008cff22,
-    inset 0 0 36px #0d5c9930;
-}
-.assistant-orb::before,
-.assistant-orb::after {
-  content: '';
-  position: absolute;
-  border: 1px solid #4f9dd447;
-  border-radius: 50%;
-  inset: -1%;
-  transform: rotate(-34deg) scaleY(0.52);
-  animation: assistant-orbit 18s linear infinite;
-}
-.assistant-orb::after {
-  transform: rotate(34deg) scaleY(0.67);
-  animation-direction: reverse;
-  animation-duration: 24s;
-}
-@keyframes assistant-orbit {
-  to {
-    rotate: 1turn;
-  }
-}
-.assistant-orb svg {
-  z-index: 1;
-  filter: drop-shadow(0 0 14px #008cff9c);
-}
 .chat {
   position: relative;
   align-self: start;
@@ -2465,9 +2419,6 @@ main:focus {
     margin-left: 0;
     padding-right: 8px;
   }
-  .assistant-orb {
-    display: none;
-  }
   .assistant-copy > p,
   .contact p {
     margin-top: 12px;
@@ -2599,15 +2550,6 @@ main:focus {
 }
 .tech-buttons button[data-related='true'] {
   border-color: #3575a9;
-}
-.assistant-orb[data-reacting='true'] > div {
-  animation: assistant-breathe 1.4s ease-in-out infinite alternate;
-}
-@keyframes assistant-breathe {
-  to {
-    scale: 1.08;
-    box-shadow: 0 0 47px #008cff69;
-  }
 }
 .case-heading {
   animation: case-enter 0.4s ease-out both;

@@ -159,6 +159,10 @@ const normalize = (input: string) =>
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+const normalizeTechnology = (input: string) =>
+  normalize(input)
+    .replace(/[\s_.,!?;:…()[\]"“”/-]+/g, ' ')
+    .trim()
 export function detectChatLanguage(text: string, locale: ChatLanguage): ChatLanguage {
   if (
     /[\u0600-\u06ff]|\b(chkoun|shkoun|wach|wash|kifach|fin|bghit|bghina|khdma|ntwass?el|salam|3tini|chno|shno|achno|ch7al|dyal|dial|m3ak|mchari3|darti|drti)\b/i.test(
@@ -187,6 +191,44 @@ export function answerLocally(query: string, locale: ChatLanguage, history: read
       q,
     )
   const project = mentionsProject(query) ?? (followUp ? previous : undefined)
+  if (
+    !project &&
+    /\b(devops|infrastructure)\b/.test(q) &&
+    /\b(skills|competences|show|montre|chno)\b/.test(q)
+  ) {
+    return {
+      matched: true,
+      text:
+        lang === 'ary'
+          ? 'خدام بـ Docker و Nginx و CI فمشاريع البنية التحتية.'
+          : local(
+              [
+                'Explore the DevOps graph for my work with Docker, Compose, Nginx and build automation. Inception is the best place to start.',
+                'Explore le graphe DevOps pour découvrir mon travail avec Docker, Compose, Nginx et les builds automatisés. Inception est un bon point de départ.',
+              ],
+              lang,
+            ),
+      actions: ['skills-devops', 'inception'],
+    }
+  }
+  if (!project && /\b(projects?|projets?|mchari3)\b/.test(q)) {
+    const words = ' ' + normalizeTechnology(query) + ' '
+    const stack = [...new Set(projects.flatMap((item) => item.tech))]
+      .sort((a, b) => b.length - a.length)
+      .find((item) => words.includes(' ' + normalizeTechnology(item) + ' '))
+    if (stack) {
+      const matches = projects.filter((item) => item.tech.includes(stack))
+      const names = matches.map((item) => item.name).join(', ')
+      return {
+        matched: true,
+        text:
+          lang === 'ary'
+            ? `المشاريع اللي فيها ${stack}: ${names}.`
+            : local([`Projects using ${stack}: ${names}.`, `Projets utilisant ${stack} : ${names}.`], lang),
+        actions: matches.map((item) => item.id),
+      }
+    }
+  }
   if (!project && /\b(docker|infra(?:structure)?|container|conteneur)\w*\b/.test(q)) {
     const inception = projects.find((item) => item.id === 'inception')!
     return {
@@ -208,6 +250,38 @@ export function answerLocally(query: string, locale: ChatLanguage, history: read
       actions: [project.id],
       matched: true,
     }
+  if (/\bfront[ -]?end\b/.test(q)) {
+    return {
+      text:
+        lang === 'ary'
+          ? 'خدام بـ React و TypeScript فالواجهة. فـ TalentFit خدمت على التسجيل، الحسابات الشخصية، لوحة التقدم، البحث والمراسلة.'
+          : local(
+              [
+                'I build interfaces with React and TypeScript. On TalentFit, I worked on sign-in, profiles, the progress dashboard, search and messaging.',
+                'Je développe des interfaces avec React et TypeScript. Sur TalentFit, j’ai travaillé sur la connexion, les profils, le tableau de progression, la recherche et la messagerie.',
+              ],
+              lang,
+            ),
+      actions: ['skills-frontend', 'talentfit'],
+      matched: true,
+    }
+  }
+  if (/\b(technical universe|univers technique|skills graph|graphe technique)\b/.test(q)) {
+    return {
+      text:
+        lang === 'ary'
+          ? 'تقدر تستكشف التقنيات اللي خدمت بها والمشاريع المرتابطة بها.'
+          : local(
+              [
+                'The technical universe connects each skill category to the projects that use it.',
+                'L’univers technique relie chaque catégorie de compétences aux projets qui les utilisent.',
+              ],
+              lang,
+            ),
+      actions: ['skills'],
+      matched: true,
+    }
+  }
   const ranked = records
     .map((record, index) => ({
       record,

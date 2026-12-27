@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { Label, Mark } from '../components/Identity'
+import { Label } from '../components/Identity'
 import { answerLocally, detectChatLanguage } from '../data/knowledge'
 import type { ChatAction } from '../data/knowledge'
 import { profile, projects } from '../data/portfolio'
@@ -11,6 +11,7 @@ import { useLocale } from '../locales/useLocale'
 import { apiFetch, staticOnly, useApiCapabilities } from '../lib/runtime'
 import { eventData } from '../lib/sse'
 import { useReduced } from '../lib/motion'
+import { CoreArtwork } from '../components/CoreArtwork'
 
 type Message = {
   id: number
@@ -24,6 +25,14 @@ export default function Assistant() {
   const [messages, setMessages] = useState<Message[]>([])
   const [draft, setDraft] = useState('')
   const [pending, setPending] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const phase = pending
+    ? messages.at(-1)?.content
+      ? 'responding'
+      : 'processing'
+    : focused
+      ? 'listening'
+      : 'idle'
   const capabilities = useApiCapabilities()
   const [connection, setConnection] = useState<'ai' | 'local'>()
   const mode =
@@ -197,6 +206,13 @@ export default function Assistant() {
                 <ArrowUpRight size={14} />
               </Link>
             )
+          if (action === 'skills' || action === 'skills-devops' || action === 'skills-frontend')
+            return (
+              <Link key={action} to="/#skills" state={{ skill: action.slice('skills-'.length) }}>
+                {t('Skills')}
+                <ArrowUpRight size={14} />
+              </Link>
+            )
           if (action === 'projects')
             return (
               <Link key={action} to="/#work">
@@ -223,10 +239,7 @@ export default function Assistant() {
           {t('Ask')} <em>AKIRA.</em>
         </h2>
         <p>{t('Ask about my work, what I built at 1337, or how we can get in touch.')}</p>
-        <div className="assistant-orb" data-reacting={pending} aria-hidden="true">
-          <div />
-          <Mark size={72} />
-        </div>
+        <CoreArtwork phase={phase} />
       </div>
       <div className="chat" data-reveal>
         <div className="chat-head">
@@ -303,6 +316,8 @@ export default function Assistant() {
           </label>
           <input
             ref={input}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
             id="chat-question"
             maxLength={600}
             value={draft}
