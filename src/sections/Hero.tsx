@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowDownToLine, ArrowUpRight, MapPin, Sparkles } from 'lucide-react'
+import { ArrowDown, ArrowDownToLine, ArrowUpRight, Mail, MapPin, Sparkles } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { local, profile } from '../data/portfolio'
@@ -74,10 +74,15 @@ export function Hero() {
               <ArrowDownToLine size={17} /> {t('Download CV')}
             </a>
           </div>
-          <Link className="inline-ask" to="/#assistant">
-            <Sparkles size={14} />
-            {t('Ask AKIRA')} <ArrowUpRight size={13} />
-          </Link>
+          <div className="hero-recruiter-links">
+            <Link className="inline-ask" to="/#contact">
+              <Mail size={15} /> {t('Contact me')} <ArrowUpRight size={13} />
+            </Link>
+            <Link className="inline-ask" to="/#assistant">
+              <Sparkles size={14} />
+              {t('Ask AKIRA')} <ArrowUpRight size={13} />
+            </Link>
+          </div>
         </div>
         <div className="hero-art">
           <Aperture />

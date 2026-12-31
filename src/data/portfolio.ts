@@ -36,7 +36,7 @@ export const profile = {
   ] satisfies Copy[],
 }
 
-type Shot = { src: string; alt: Copy }
+type Shot = { src: string; alt: Copy; width?: number; height?: number }
 export type Project = {
   id: string
   name: string
@@ -51,7 +51,7 @@ export type Project = {
   lesson: Copy
   features: Copy[]
   tech: string[]
-  repo: string
+  repo?: string
   demo?: string
   shots?: Shot[]
   diagram?: string[]
@@ -244,6 +244,96 @@ export const projects: Project[] = [
       {
         src: '/images/projects/akidoro.webp',
         alt: ['Akidoro focus timer and session settings', 'Minuteur et paramètres de session d’Akidoro'],
+      },
+    ],
+  },
+  {
+    id: 'akifit',
+    name: 'AKIFIT',
+    type: ['Personal fitness platform · Local preview', 'Plateforme fitness personnelle · Aperçu local'],
+    status: ['In development', 'En développement'],
+    role: ['Product direction · AI-assisted development', 'Direction produit · Développement assisté par IA'],
+    summary: [
+      'A web-first fitness tracker in development, with saved workouts, exercise guides, live rest timers and private training history.',
+      'Un suivi fitness web en développement, avec séances enregistrées, guides d’exercices, minuteurs de repos et historique privé.',
+    ],
+    problem: [
+      'Make it easier to record a workout from a phone, recover the session after a refresh and review previous training without losing data.',
+      'Faciliter la saisie d’une séance sur téléphone, sa reprise après actualisation et la consultation de l’historique sans perte de données.',
+    ],
+    solution: [
+      'The local preview combines account and training setup, a searchable exercise catalogue, a persistent workout editor and session history. The screenshots use fictional training data; the app is not publicly deployed.',
+      'L’aperçu local réunit la gestion du compte, les préférences d’entraînement, un catalogue d’exercices, un éditeur de séance persistant et un historique. Les captures utilisent des données fictives ; l’application n’est pas déployée publiquement.',
+    ],
+    architecture: [
+      'A React and TypeScript interface consumes an Express API backed by PostgreSQL, Prisma and Redis. Docker Compose isolates local development services, including a test email inbox.',
+      'Une interface React et TypeScript consomme une API Express avec PostgreSQL, Prisma et Redis. Docker Compose isole les services locaux, dont une boîte de réception de test.',
+    ],
+    decisions: [
+      'The project follows a phased, AI-assisted workflow with tests, versioned migrations, owner-scoped data and explicit review before moving to the next feature. Production authentication, email and external deployment are still pending.',
+      'Le projet suit une démarche progressive assistée par IA, avec tests, migrations versionnées, données isolées par compte et revue avant chaque nouvelle fonctionnalité. L’authentification de production, les e-mails et le déploiement externe restent à faire.',
+    ],
+    lesson: [
+      'A fitness interface needs fast, mobile-friendly interactions and reliable persistence; design quality and tested data integrity matter equally.',
+      'Une interface fitness doit être rapide sur mobile et conserver les données de façon fiable : la qualité du design et l’intégrité des données testée comptent autant.',
+    ],
+    features: [
+      [
+        'Defined scope and visual direction, with phased implementation using AI coding tools.',
+        'Définition du périmètre et de la direction visuelle, avec implémentation progressive assistée par IA.',
+      ],
+      [
+        'Verified local account flows, training setup, exercise search and workout history.',
+        'Parcours de compte locaux, préférences, recherche d’exercices et historique vérifiés.',
+      ],
+      [
+        'Persistent sets, exercise ordering, elapsed and rest timers; responsive light and dark layouts.',
+        'Séries persistantes, ordre des exercices, minuteurs de séance et de repos, interfaces responsives claires et sombres.',
+      ],
+      [
+        '65 browser tests and green CI at the December 31, 2026 preview milestone.',
+        '65 tests navigateur et CI réussie au jalon d’aperçu du 31 décembre 2026.',
+      ],
+    ],
+    tech: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS',
+      'Express',
+      'REST APIs',
+      'PostgreSQL',
+      'Prisma',
+      'Redis',
+      'Docker',
+      'Docker Compose',
+      'GitHub Actions',
+      'Playwright',
+    ],
+    shots: [
+      {
+        src: '/images/projects/akifit-workout.webp',
+        alt: [
+          'AKIFIT active workout preview with fictional data',
+          'Aperçu de séance AKIFIT avec données fictives',
+        ],
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: '/images/projects/akifit-dashboard.webp',
+        alt: [
+          'AKIFIT training dashboard with fictional preferences',
+          'Tableau de bord AKIFIT avec préférences fictives',
+        ],
+        width: 1440,
+        height: 920,
+      },
+      {
+        src: '/images/projects/akifit-mobile.webp',
+        alt: ['AKIFIT mobile workout preview in light theme', 'Aperçu mobile AKIFIT en thème clair'],
+        width: 390,
+        height: 1120,
       },
     ],
   },

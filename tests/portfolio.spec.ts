@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
 })
 
-test('home, anchors, all six case studies and direct links', async ({ page, request }) => {
+test('home, anchors, all case studies and direct links', async ({ page, request }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/')
@@ -17,7 +17,7 @@ test('home, anchors, all six case studies and direct links', async ({ page, requ
   await page.locator('.work-lead .lead-copy').getByRole('link', { name: 'Read case study' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'TalentFit.' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'My responsibilities' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Repository' })).toHaveAttribute('href', projects[0].repo)
+  await expect(page.getByRole('link', { name: 'Repository' })).toHaveAttribute('href', projects[0].repo!)
   for (const [index, project] of projects.entries()) {
     if (index > 0) await page.getByRole('link', { name: /NEXT PROJECT/ }).click()
     await expect(page).toHaveURL(new RegExp('/projects/' + project.id + '$'))
@@ -28,6 +28,48 @@ test('home, anchors, all six case studies and direct links', async ({ page, requ
   await page.getByRole('button', { name: /Staff dashboard/ }).click()
   await expect(page.getByRole('img', { name: /Staff dashboard/ })).toBeVisible()
   expect(errors).toEqual([])
+})
+
+test('AKIFIT is a truthful private in-development case study and recruiter shortcuts work', async ({
+  page,
+  request,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await expect(page.locator('.hero-buttons a[download]')).toHaveAttribute(
+    'href',
+    '/cv/adam-zahraoui-cv-en.pdf',
+  )
+  await page.locator('.hero-recruiter-links').getByRole('link', { name: 'Contact me' }).click()
+  await expect(page).toHaveURL(/#contact$/)
+  await page.goto('/#work')
+  const card = page.locator('[data-project="akifit"]')
+  await expect(card).toContainText('In development')
+  await card.getByRole('link', { name: 'Read case study' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'AKIFIT.' })).toBeVisible()
+  await expect(page.getByText('Private project · screenshots only')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Repository' })).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'Live demo' })).toHaveCount(0)
+  await expect(page.locator('#structured-data')).not.toContainText('github.com/adamzahraoui/akifit')
+  await expect(
+    page.getByRole('img', { name: 'AKIFIT active workout preview with fictional data' }),
+  ).toBeVisible()
+  await page.getByRole('button', { name: /AKIFIT mobile workout preview/ }).click()
+  await expect(page.getByRole('img', { name: 'AKIFIT mobile workout preview in light theme' })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy()
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Project navigation' })
+      .getByRole('link', { name: /Previous project: Akidoro/ }),
+  ).toBeVisible()
+  expect((await request.get('/images/projects/akifit-mobile.webp')).ok()).toBeTruthy()
+  await page.getByRole('button', { name: 'Switch to French' }).click()
+  await expect(page.getByText('Projet privé · captures uniquement')).toBeVisible()
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Navigation des projets' })
+      .getByRole('link', { name: 'Me contacter' }),
+  ).toBeVisible()
 })
 
 test('featured project screenshots and supporting showcases stay navigable', async ({ page }) => {

@@ -11,7 +11,7 @@ export function structuredData(project?: Project, lang: Locale = 'en') {
       description: local(project.summary, lang),
       image: profile.origin + (project.shots?.[0].src || '/images/akira-social.jpg'),
       contributor: { '@type': 'Person', name: profile.name, url: profile.origin },
-      sameAs: project.repo,
+      ...(project.repo ? { sameAs: project.repo } : {}),
       keywords: project.tech.join(', '),
     }
   }
