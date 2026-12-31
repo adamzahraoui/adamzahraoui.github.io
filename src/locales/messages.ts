@@ -31,6 +31,10 @@ export const messages = {
   'Adam presenting beside a whiteboard at 1337': 'Adam présente devant un tableau à 1337',
   'AI available': 'IA disponible',
   'All projects': 'Tous les projets',
+  'Contact me': 'Me contacter',
+  'Project navigation': 'Navigation des projets',
+  'Previous project': 'Projet précédent',
+  'Private project · screenshots only': 'Projet privé · captures uniquement',
   'Answers from the published portfolio. English · Français · Darija':
     'Réponses issues du portfolio public. English · Français · Darija',
   Architecture: 'Architecture',

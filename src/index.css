@@ -2594,3 +2594,36 @@ main:focus {
     font-size: 0.76rem;
   }
 }
+
+/* Recruiter shortcuts and truthful case-study navigation. */
+.hero-recruiter-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.hero-recruiter-links .inline-ask {
+  min-height: 44px;
+  margin-top: 6px;
+}
+.project-status {
+  color: var(--secondary);
+  font-weight: 400;
+}
+.case-project-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.case-project-nav .text-link {
+  min-height: 44px;
+}
+.project-card-image > img.portrait-shot {
+  object-fit: contain;
+  object-position: center;
+}
+.case-visual > img.portrait-shot {
+  width: min(100%, 390px);
+  margin-inline: auto;
+}

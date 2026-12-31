@@ -13,7 +13,8 @@ export default function ProjectPage({ project, preview = false }: { project: Pro
   useLayoutEffect(() => {
     if (!preview) document.getElementById('static-preview')?.remove()
   }, [preview])
-  const index = projects.indexOf(project)
+  const index = projects.findIndex((item) => item.id === project.id)
+  const previous = projects[(index + projects.length - 1) % projects.length]
   const next = projects[(index + 1) % projects.length]
   const facts = [
     [t('The problem'), project.problem],
@@ -40,7 +41,11 @@ export default function ProjectPage({ project, preview = false }: { project: Pro
         <div className="case-meta">
           <span>{local(project.role, lang)}</span>
           <span>{local(project.status, lang)}</span>
-          <Out href={project.repo}>{t('Repository')}</Out>
+          {project.repo ? (
+            <Out href={project.repo}>{t('Repository')}</Out>
+          ) : (
+            <span>{t('Private project · screenshots only')}</span>
+          )}
           {project.demo && <Out href={project.demo}>{t('Live demo')}</Out>}
         </div>
       </div>
@@ -91,6 +96,17 @@ export default function ProjectPage({ project, preview = false }: { project: Pro
           ))}
         </div>
       </div>
+      <nav className="case-project-nav" aria-label={t('Project navigation')}>
+        <Link className="text-link" to={'/projects/' + previous.id}>
+          <ArrowLeft size={17} /> {t('Previous project')}: {previous.name}
+        </Link>
+        <Link className="text-link" to="/#work">
+          {t('All projects')}
+        </Link>
+        <Link className="text-link" to="/#contact">
+          {t('Contact me')}
+        </Link>
+      </nav>
       <Link className="case-next" to={'/projects/' + next.id}>
         <div>
           <span className="mono">{t('NEXT PROJECT')}</span>

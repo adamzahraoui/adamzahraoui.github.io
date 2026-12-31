@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- AKIFIT in-development case study with actual fictional-data preview screens, no private repository or public demo link.
+- Direct recruiter contact shortcut, project status labels and previous/next case study links.
+
 - Terminal commands: `?` as a help shortcut, combined `ls` flags such as
   `-la`, `contact`, `history`, `echo`, `date`, `exit`, `about`, `education`,
   and `open` as an alias for `cd`.

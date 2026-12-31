@@ -6,7 +6,18 @@ export function ProjectVisual({ project, shot = 0 }: { project: Project; shot?: 
   const { lang, t } = useLocale()
   const picture = project.shots?.[shot]
   if (picture)
-    return <img src={picture.src} alt={local(picture.alt, lang)} loading="lazy" width="1400" height="900" />
+    return (
+      <img
+        src={picture.src}
+        alt={local(picture.alt, lang)}
+        loading="lazy"
+        width={picture.width ?? 1400}
+        height={picture.height ?? 900}
+        className={
+          picture.width && picture.height && picture.width < picture.height ? 'portrait-shot' : undefined
+        }
+      />
+    )
   return (
     <div
       className="system-visual"

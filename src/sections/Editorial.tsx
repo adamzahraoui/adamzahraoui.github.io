@@ -239,7 +239,10 @@ export function Work() {
               )}
             </div>
             <div className="project-card-copy">
-              <span className="project-role">{local(project.role, lang)}</span>
+              <span className="project-role">
+                {local(project.role, lang)}{' '}
+                <span className="project-status">· {local(project.status, lang)}</span>
+              </span>
               <h3>
                 <Link to={'/projects/' + project.id}>
                   {project.name}
